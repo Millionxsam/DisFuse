@@ -46,11 +46,13 @@
   border-radius: 10px;
 }
 
-#workspace input,
-#previewWorkspace input,
-#workshopWorkspace input,
-#blockPackPreviewWorkspace input,
-#workshopPreviewWorkspace input {
+/* Blockly puts its dropdown and widget divs (field editors) inside the
+   workspace element, so those are left out. */
+#workspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *),
+#previewWorkspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *),
+#workshopWorkspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *),
+#blockPackPreviewWorkspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *),
+#workshopPreviewWorkspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *) {
   border: none;
   padding: 0.25vh;
   background-color: transparent;
@@ -61,9 +63,9 @@
   border-radius: 5px;
 }
 
-#workspace input::placeholder,
-#previewWorkspace input::placeholder,
-#workshopWorkspace input::placeholder,
-#blockPackPreviewWorkspace input::placeholder {
+#workspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *)::placeholder,
+#previewWorkspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *)::placeholder,
+#workshopWorkspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *)::placeholder,
+#blockPackPreviewWorkspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *)::placeholder {
   color: white;
 }

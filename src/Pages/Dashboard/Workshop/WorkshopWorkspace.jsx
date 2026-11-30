@@ -113,7 +113,7 @@ export default function WorkshopWorkspace() {
                         horizontalLayout: false,
                         toolboxPosition: "start",
                         css: true,
-                        media: "/media/",
+                        media: "/blockly/",
                         rtl: false,
                         scrollbars: true,
                         oneBasedIndex: true,

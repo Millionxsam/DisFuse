@@ -15,7 +15,7 @@ import { DFTheme } from "../../../components/themes/DFTheme";
 import axios from "axios";
 import UserTag from "../../../components/UserTag";
 import WorkspaceTabs from "../../../components/WorkspaceTabs";
-import javascript from "blockly/javascript.js";
+import * as javascript from "blockly/javascript";
 import { apiUrl } from "../../../config/config.js";
 import { useNavigate } from "react-router-dom";
 import {
@@ -100,7 +100,7 @@ export default function ViewProject() {
             horizontalLayout: false,
             toolboxPosition: "start",
             css: true,
-            media: "/media/",
+            media: "/blockly/",
             rtl: false,
             scrollbars: true,
             oneBasedIndex: true,

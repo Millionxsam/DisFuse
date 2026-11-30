@@ -8,21 +8,27 @@ importers:
 
   .:
     dependencies:
+      '@blockly/field-colour':
+        specifier: ^13.5.0
+        version: 13.5.0(blockly@13.5.0(jsdom@22.1.0))
+      '@blockly/field-multilineinput':
+        specifier: ^13.5.0
+        version: 13.5.0(blockly@13.5.0(jsdom@22.1.0))
       '@blockly/plugin-cross-tab-copy-paste':
-        specifier: ^3.0.1
-        version: 3.0.1(blockly@10.4.3)
+        specifier: ^13.5.0
+        version: 13.5.0(blockly@13.5.0(jsdom@22.1.0))
       '@blockly/plugin-workspace-search':
-        specifier: ^8.1.6
-        version: 8.1.8(blockly@10.4.3)
+        specifier: ^13.5.0
+        version: 13.5.0(blockly@13.5.0(jsdom@22.1.0))
       '@blockly/toolbox-search':
-        specifier: ^1.2.9
-        version: 1.2.11(blockly@10.4.3)
+        specifier: ^13.5.0
+        version: 13.5.0(blockly@13.5.0(jsdom@22.1.0))
       '@blockly/workspace-backpack':
-        specifier: ^5.3.7
-        version: 5.3.9(blockly@10.4.3)
+        specifier: ^13.5.0
+        version: 13.5.0(blockly@13.5.0(jsdom@22.1.0))
       '@blockly/zoom-to-fit':
-        specifier: ^5.0.16
-        version: 5.0.18(blockly@10.4.3)
+        specifier: ^13.5.0
+        version: 13.5.0(blockly@13.5.0(jsdom@22.1.0))
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -36,8 +42,8 @@ importers:
         specifier: ^1.6.8
         version: 1.14.0
       blockly:
-        specifier: ^10.4.3
-        version: 10.4.3
+        specifier: ^13.5.0
+        version: 13.5.0(jsdom@22.1.0)
       emoji-picker-element:
         specifier: ^1.29.1
         version: 1.29.1
@@ -90,34 +96,45 @@ importers:
 
 packages:
 
-  '@blockly/plugin-cross-tab-copy-paste@3.0.1':
-    resolution: {integrity: sha512-r3QG00551FU57S7oNbsjACnQ1MgCWs259DbtKCGXkc6q4okYf4CMlbRwLebbjgig7rxz17bSKCxrFFU4aYrN1Q==}
-    engines: {node: '>=8.17.0'}
+  '@blockly/field-colour@13.5.0':
+    resolution: {integrity: sha512-gCqsBaw+9YwMCA2dKS7h1D2M8dW59rB3ovB6XjJieOPDcfY9xiXheYS3AHwhXIImnM19lNdYPS0flWCd9AWqMg==}
     peerDependencies:
-      blockly: ^10.0.0
+      blockly: ^13.5.0
 
-  '@blockly/plugin-workspace-search@8.1.8':
-    resolution: {integrity: sha512-OJA0gQuQn3k0wacsPry5VDiM+tg7sjxwcmjnQlYVO8FjB7MUfDPQerQoORo8eiszi1N0qLbOKcJpdrYY7kfjSg==}
-    engines: {node: '>=8.17.0'}
+  '@blockly/field-grid-dropdown@13.5.0':
+    resolution: {integrity: sha512-Yhj0ccvrPdNQ5yEKJSBUd0j71RcAr2/QLtm2kRsuzkGL6/YYC4IuXqWp0uUBiBHGc6DaogATg8OsEdR1XiCTyw==}
     peerDependencies:
-      blockly: ^10.0.0
+      blockly: ^13.5.0
 
-  '@blockly/toolbox-search@1.2.11':
-    resolution: {integrity: sha512-6Uhnfe3uqu2jRlpcdE8Nc3egFkCb1yYx7d7mqbHWGv/oDI3rX6r8mE7XQFVQw8jFqC6nxY3ULryrcaryAbHmoQ==}
+  '@blockly/field-multilineinput@13.5.0':
+    resolution: {integrity: sha512-X2Bo/l3kwfFODgHl+85KFumCqql+XmgNGXO3uV99ZVdhzGeS63cnni4gSrqXCIThAR6IqeklRMQvMX8mhgD9Bg==}
     peerDependencies:
-      blockly: ^10.0.0
+      blockly: ^13.5.0
 
-  '@blockly/workspace-backpack@5.3.9':
-    resolution: {integrity: sha512-pIWOhRMvaPZP9BmM/n/2yCWPVt63Rm3D9YWQE7SW8otQVEJdTBlNeBSA/oYoP2JvjkcEatvFLe0ULBN1AxFdXg==}
-    engines: {node: '>=8.17.0'}
+  '@blockly/plugin-cross-tab-copy-paste@13.5.0':
+    resolution: {integrity: sha512-wvizzycyD21FugqbWXKl8zMdp/xfi3MKHwwzG4tHMpi4mr27CKKp9Wu/aFfzbdYE3Fz66ao3/pv660ttAuIvlg==}
     peerDependencies:
-      blockly: ^10.0.0
+      blockly: ^13.5.0
 
-  '@blockly/zoom-to-fit@5.0.18':
-    resolution: {integrity: sha512-k5aPJ+R9XbdK38ZGL56t2ue/QNybK6E5Gu0ZiYKEjiU+zeteR6cIIWGW5N0ZibG3pxUEtWgUUOkZFXFMRucZEw==}
-    engines: {node: '>=8.17.0'}
+  '@blockly/plugin-workspace-search@13.5.0':
+    resolution: {integrity: sha512-+gPRvinsZClFEooW+KvUs7jLy7kj0Z3arEpV0J8KslzxcYhhxyS26BjBggxgyW6JTziOF9emYclzZiusrgmQbg==}
     peerDependencies:
-      blockly: ^10.0.0
+      blockly: ^13.5.0
+
+  '@blockly/toolbox-search@13.5.0':
+    resolution: {integrity: sha512-XWcadAIZZ22HRW/YV8b2Sr/UL62EiDusGMEYIz5ubeq1sLHHgqeaDrBHyUq2Gi0NHort+Mg9SGatI5t2WIQiRA==}
+    peerDependencies:
+      blockly: ^13.5.0
+
+  '@blockly/workspace-backpack@13.5.0':
+    resolution: {integrity: sha512-pPxephodXWwqO3ovuJNnxi1C6nkFLVrRxn0FGm6hVvkf0maJVWvHNlGxOB77MUArgTA4bP1/kVQEnpxDfhQcCA==}
+    peerDependencies:
+      blockly: ^13.5.0
+
+  '@blockly/zoom-to-fit@13.5.0':
+    resolution: {integrity: sha512-sZ/8dCeW2ieZMJI6eF7Q1AOO7DK+DdKzm3qvhx+BGiplAjQi8lV+1asXrFbZ5+LaBNc16OKwj8iXOlWjFofEog==}
+    peerDependencies:
+      blockly: ^13.5.0
 
   '@dnd-kit/accessibility@3.1.1':
     resolution: {integrity: sha512-2P+YgaXF+gRsIihwwY1gCsQSYnu9Zyj2py8kY5fFvUM1qm2WA2u639R6YNVfU4GWr+ZM5mqEsfHZZLoRONbemw==}
@@ -334,8 +351,11 @@ packages:
   bail@2.0.2:
     resolution: {integrity: sha512-0xO6mYd7JB2YesxDKplafRpsiOzPt9V02ddPCLbY1xYGPOX24NTyN50qnUxgCPcSoYMhKpAuBTjQoRZCAkUDRw==}
 
-  blockly@10.4.3:
-    resolution: {integrity: sha512-+opfBmQnSiv7vTiY/TkDEBOslxUyfj8luS3S+qs1NnQKjInC+Waf2l9cNsMh9J8BMkmiCIT+Ed/3mmjIaL9wug==}
+  blockly@13.5.0:
+    resolution: {integrity: sha512-naWZHTzwnFHI8XZBLRGwTHODb71KDH+U79dCPaohKsEYnWUgFL3Cq6AaZzDAMHtAj5NdtTuUnKJ982saalVfhQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      jsdom: '>=27.4.0 <31.0.0'
 
   call-bind-apply-helpers@1.0.2:
     resolution: {integrity: sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==}
@@ -1154,25 +1174,38 @@ packages:
 
 snapshots:
 
-  '@blockly/plugin-cross-tab-copy-paste@3.0.1(blockly@10.4.3)':
+  '@blockly/field-colour@13.5.0(blockly@13.5.0(jsdom@22.1.0))':
     dependencies:
-      blockly: 10.4.3
+      '@blockly/field-grid-dropdown': 13.5.0(blockly@13.5.0(jsdom@22.1.0))
+      blockly: 13.5.0(jsdom@22.1.0)
 
-  '@blockly/plugin-workspace-search@8.1.8(blockly@10.4.3)':
+  '@blockly/field-grid-dropdown@13.5.0(blockly@13.5.0(jsdom@22.1.0))':
     dependencies:
-      blockly: 10.4.3
+      blockly: 13.5.0(jsdom@22.1.0)
 
-  '@blockly/toolbox-search@1.2.11(blockly@10.4.3)':
+  '@blockly/field-multilineinput@13.5.0(blockly@13.5.0(jsdom@22.1.0))':
     dependencies:
-      blockly: 10.4.3
+      blockly: 13.5.0(jsdom@22.1.0)
 
-  '@blockly/workspace-backpack@5.3.9(blockly@10.4.3)':
+  '@blockly/plugin-cross-tab-copy-paste@13.5.0(blockly@13.5.0(jsdom@22.1.0))':
     dependencies:
-      blockly: 10.4.3
+      blockly: 13.5.0(jsdom@22.1.0)
 
-  '@blockly/zoom-to-fit@5.0.18(blockly@10.4.3)':
+  '@blockly/plugin-workspace-search@13.5.0(blockly@13.5.0(jsdom@22.1.0))':
     dependencies:
-      blockly: 10.4.3
+      blockly: 13.5.0(jsdom@22.1.0)
+
+  '@blockly/toolbox-search@13.5.0(blockly@13.5.0(jsdom@22.1.0))':
+    dependencies:
+      blockly: 13.5.0(jsdom@22.1.0)
+
+  '@blockly/workspace-backpack@13.5.0(blockly@13.5.0(jsdom@22.1.0))':
+    dependencies:
+      blockly: 13.5.0(jsdom@22.1.0)
+
+  '@blockly/zoom-to-fit@13.5.0(blockly@13.5.0(jsdom@22.1.0))':
+    dependencies:
+      blockly: 13.5.0(jsdom@22.1.0)
 
   '@dnd-kit/accessibility@3.1.1(react@18.3.1)':
     dependencies:
@@ -1344,14 +1377,9 @@ snapshots:
 
   bail@2.0.2: {}
 
-  blockly@10.4.3:
+  blockly@13.5.0(jsdom@22.1.0):
     dependencies:
       jsdom: 22.1.0
-    transitivePeerDependencies:
-      - bufferutil
-      - canvas
-      - supports-color
-      - utf-8-validate
 
   call-bind-apply-helpers@1.0.2:
     dependencies:

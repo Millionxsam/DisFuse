@@ -1,5 +1,6 @@
 import * as Blockly from "blockly";
-import javascript, { javascriptGenerator, Order } from "blockly/javascript";
+import * as javascript from "blockly/javascript";
+import { javascriptGenerator, Order } from "blockly/javascript";
 
 import api, { data } from "../../../api/client.js";
 import registerCustomBlocks from "../../../blocks/lib/registerCustomBlocks";

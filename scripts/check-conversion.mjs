@@ -377,7 +377,7 @@ function providedValues() {
     return refs;
   };
   const run = (name, top, expectKind) => {
-    const data = JSON.stringify({ blocks: { blocks: [Blockly.serialization.blocks.save(top)] }, variables: workspace.getAllVariables().map((v) => ({ id: v.getId(), name: v.name })) });
+    const data = JSON.stringify({ blocks: { blocks: [Blockly.serialization.blocks.save(top)] }, variables: workspace.getVariableMap().getAllVariables().map((v) => ({ id: v.getId(), name: v.getName() })) });
     const result = convertAndCheck(name, [{ name, data }], { allowIssues: /./ });
     checked += 1;
     const refs = result ? refIn(result.builder) : [];

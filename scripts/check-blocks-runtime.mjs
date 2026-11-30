@@ -108,7 +108,7 @@ const strayError = (error) => {
 process.on("uncaughtException", strayError);
 process.on("unhandledRejection", strayError);
 const ws = new Blockly.Workspace();
-ws.createVariable("sample", "", "v1");
+ws.getVariableMap().createVariable("sample", "", "v1");
 for (const [index, entry] of entries.entries()) {
   if (onlyType && entry.type !== onlyType) continue;
   if (!Blockly.Blocks[entry.type]) continue;
@@ -116,7 +116,7 @@ for (const [index, entry] of entries.entries()) {
   let code;
   try {
     ws.clear();
-    ws.createVariable("sample", "", "v1");
+    ws.getVariableMap().createVariable("sample", "", "v1");
     const { kind, ...json } = entry;
     Blockly.serialization.blocks.append(placed(json, ws), ws);
     code = botCode(ws);

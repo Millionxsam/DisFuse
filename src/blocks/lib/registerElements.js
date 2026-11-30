@@ -25,6 +25,8 @@
 
 import * as Blockly from "blockly/core";
 import { Order, javascriptGenerator } from "blockly/javascript";
+import { FieldColour } from "@blockly/field-colour";
+import { FieldMultilineInput } from "@blockly/field-multilineinput";
 import { createRestrictions } from "./restrictions.js";
 import { mutatorMixin, mutatorOptionsBlock, setShadow, withPingsField } from "./createMutator.ts";
 import { PINGS_MUTATOR_FIELD, allowedMentions, markPingsLegacyTypes } from "./pings.js";
@@ -213,7 +215,7 @@ function makeField(part) {
     case "text":
       return new Blockly.FieldTextInput(part.value ?? "", part.validator);
     case "multiline":
-      return new Blockly.FieldMultilineInput(part.value ?? "", part.validator);
+      return new FieldMultilineInput(part.value ?? "", part.validator);
     case "number":
       return new Blockly.FieldNumber(
         part.value ?? 0,
@@ -223,7 +225,7 @@ function makeField(part) {
         part.validator,
       );
     case "colour":
-      return new Blockly.FieldColour(part.value ?? "#ff0000", part.validator);
+      return new FieldColour(part.value ?? "#ff0000", part.validator);
     case "variable":
       return new Blockly.FieldVariable(
         part.value ?? "item",
@@ -424,12 +426,15 @@ function makeCtx(spec, block, generator, partsOverride) {
     input(key) {
       const def = need(key);
       const p = part(key);
-      if (def.kind === "block")
+      if (def.kind === "block") {
+        /* Blockly throws for an input the block doesn't have (a mutator option that's off). */
+        if ((p.part === "value" || p.part === "statement") && !block.getInput(p.name)) return "";
         return p.part === "value"
           ? generator.valueToCode(block, p.name, Order.ATOMIC)
           : p.part === "statement"
             ? generator.statementToCode(block, p.name)
             : str(block.getFieldValue(p.name) ?? "");
+      }
       if (def.kind === "variable" && p.part === "variable") {
         const field = block.getField(p.name);
         return field ? generator.getVariableName(field.getValue()) : "undefined";

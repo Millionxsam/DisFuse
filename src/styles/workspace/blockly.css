@@ -4,21 +4,21 @@
    Overrides on Blockly's own generated markup.
    ===================================================================== */
 
-.blocklyTreeIcon {
+.blocklyToolboxCategoryIcon {
   background-image: url("/media/sprite.png");
 }
 
-.blocklyTreeRow {
+.blocklyToolboxCategory {
   transition: all 0.2s ease;
   height: 24px;
   border-radius: 3px;
 }
 
-.blocklyToolboxDiv {
+.blocklyToolbox {
   padding: 4px 2px 4px 2px;
 }
 
-.blocklyToolboxDiv * {
+.blocklyToolbox * {
   outline: none;
 }
 

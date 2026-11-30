@@ -99,7 +99,7 @@ export function createBlockAdapter({ Blockly, javascriptGenerator, blockSource }
             } else if (field instanceof Blockly.FieldCheckbox) kind = "checkbox";
             else if (field instanceof Blockly.FieldVariable) kind = "variable";
             else if (field instanceof Blockly.FieldNumber) kind = "number";
-            else if (Blockly.FieldColour && field instanceof Blockly.FieldColour) kind = "colour";
+            else if (typeof field.setColours === "function") kind = "colour";
             fields[field.name] = { kind, ...(options ? { options } : {}), value: field.getValue() };
           }
         }
@@ -119,7 +119,7 @@ export function createBlockAdapter({ Blockly, javascriptGenerator, blockSource }
     variableNames(names) {
       const scratch = new Blockly.Workspace();
       try {
-        const models = names.map((name) => scratch.createVariable(name));
+        const models = names.map((name) => scratch.getVariableMap().createVariable(name));
         javascriptGenerator.init(scratch);
         return models.map((model) => javascriptGenerator.getVariableName(model.getId()));
       } finally {

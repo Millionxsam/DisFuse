@@ -124,7 +124,7 @@ export function registerBlockToolMenus() {
   Blockly.ContextMenuRegistry.registry.register({
     displayText: "Copy JavaScript Code",
     preconditionFn: (scope) =>
-      `${scope.block.disabled ? "disabled" : "enabled"}`,
+      scope.block.isEnabled() ? "enabled" : "disabled",
     scopeType: Blockly.ContextMenuRegistry.ScopeType.BLOCK,
     id: "copyCode",
     callback: (scope) => {

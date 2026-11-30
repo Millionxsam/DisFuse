@@ -152,7 +152,7 @@ export default function TemplatePreview({ data, packs = [], className = "" }) {
         readOnly: true,
         theme: resolveTheme(settings.theme),
         renderer: settings.renderer ?? "zelos",
-        media: "/media/",
+        media: "/blockly/",
         move: { scrollbars: true, drag: true, wheel: false },
         zoom: {
           controls: true,

@@ -18,8 +18,14 @@ import { enableMiscConnections } from "./lib/miscConnections.js";
 import { registerElements } from "./lib/registerElements.js";
 /* The database dropdown field the database blocks use. */
 import "./lib/databaseNames.js";
+/* The colour field and built-in colour blocks (@blockly/field-colour). */
+import "../fields/fieldColourHsvSliders";
+/* The multi-line text field and the built-in text_multiline block. */
+import { installAllBlocks as installMultilineBlocks } from "@blockly/field-multilineinput";
+import { javascriptGenerator } from "blockly/javascript";
 import { ELEMENTS } from "../elements/index.js";
 
+installMultilineBlocks({ javascript: javascriptGenerator });
 registerElements(ELEMENTS);
 
 /* Blockly's English messages spell "colour" the British way. DisFuse is

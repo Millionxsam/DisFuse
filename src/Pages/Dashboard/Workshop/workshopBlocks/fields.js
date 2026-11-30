@@ -1,5 +1,5 @@
 import * as Blockly from "blockly";
-import javascript from "blockly/javascript";
+import * as javascript from "blockly/javascript";
 
 Blockly.Blocks["field_label"] = {
   init: function () {
