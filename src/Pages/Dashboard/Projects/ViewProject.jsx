@@ -100,7 +100,7 @@ export default function ViewProject() {
             horizontalLayout: false,
             toolboxPosition: "start",
             css: true,
-            media: "https://blockly-demo.appspot.com/static/media/",
+            media: "/media/",
             rtl: false,
             scrollbars: true,
             oneBasedIndex: true,

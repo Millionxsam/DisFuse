@@ -42,7 +42,7 @@ export function buildBlocklyOptions({ toolbox, settings = {} }) {
     horizontalLayout: false,
     toolboxPosition: "start",
     css: true,
-    media: "https://blockly-demo.appspot.com/static/media/",
+    media: "/media/",
     rtl: false,
     scrollbars: true,
     sounds: settings.sounds ?? true,
