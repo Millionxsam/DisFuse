@@ -9,7 +9,7 @@
 }
 
 .swal2-popup {
-  border-radius: 1.5rem;
+  border-radius: var(--df-r-xl);
 }
 
 .swal2-popup button {

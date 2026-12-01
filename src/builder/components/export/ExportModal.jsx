@@ -117,7 +117,7 @@ export default function ExportModal({ open, onClose, versionId = null }) {
       title="Export your bot"
       subtitle="Download a ZIP with your bot's code, ready to run."
       icon="fa-solid fa-file-zipper"
-      iconColor="var(--dfb-grad-mint)"
+      iconColor="var(--dfb-mint)"
       size="lg"
       footer={
         <>

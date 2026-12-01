@@ -43,7 +43,7 @@
   box-shadow: 0 10px 20px black;
   padding: 1vh;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--df-r-md);
 }
 
 /* Blockly puts its dropdown and widget divs (field editors) inside the
@@ -60,7 +60,7 @@
   width: 6rem;
   font-size: 16px;
   margin-left: 1vw;
-  border-radius: 5px;
+  border-radius: var(--df-r-xs);
 }
 
 #workspace input:not(.blocklyDropDownDiv *, .blocklyWidgetDiv *)::placeholder,

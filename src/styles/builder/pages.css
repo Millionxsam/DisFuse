@@ -42,7 +42,7 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: var(--dfb-r-md);
   transition:
     background var(--dfb-fast),
     transform var(--dfb-fast) var(--dfb-spring);
@@ -193,13 +193,12 @@
   place-items: center;
   width: 62px;
   height: 62px;
-  border-radius: 20px;
-  background: var(--tile, var(--dfb-grad));
+  border-radius: var(--dfb-r-xl);
+  background: var(--tile, var(--dfb-violet));
   color: #fff;
   font-size: 1.6rem;
   box-shadow:
-    0 14px 34px color-mix(in srgb, var(--tile, #8b6cff) 38%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    var(--dfb-shadow-sm);
   animation: dfb-pop-in var(--dfb-slow) var(--dfb-spring);
 }
 
@@ -245,7 +244,7 @@
   .dfb-page-header__icon {
     width: 50px;
     height: 50px;
-    border-radius: 16px;
+    border-radius: var(--dfb-r-lg);
     font-size: 1.3rem;
   }
 
@@ -454,7 +453,7 @@
   gap: 6px;
   padding: 3px 8px;
   border: 1px solid var(--dfb-line);
-  border-radius: 8px;
+  border-radius: var(--dfb-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: var(--dfb-dim);
   font: 500 0.8rem var(--dfb-mono);
@@ -502,7 +501,7 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: var(--dfb-r-md);
   background: color-mix(in srgb, var(--tint) 18%, transparent);
   color: var(--tint);
 }
@@ -558,7 +557,7 @@
 }
 
 .dfb-navcard {
-  --tint: #8b6cff;
+  --tint: var(--dfb-violet);
   position: relative;
   display: flex;
   align-items: center;
@@ -618,12 +617,8 @@
   place-items: center;
   width: 70px;
   height: 70px;
-  border-radius: 22px;
-  background: linear-gradient(
-    135deg,
-    var(--tint),
-    color-mix(in srgb, var(--tint) 55%, #000)
-  );
+  border-radius: var(--dfb-r-xl);
+  background: var(--tint);
   color: #fff;
   font-size: 1.7rem;
   transition: transform var(--dfb-mid) var(--dfb-spring);
@@ -689,7 +684,7 @@
   .dfb-navcard__icon {
     width: 52px;
     height: 52px;
-    border-radius: 16px;
+    border-radius: var(--dfb-r-lg);
     font-size: 1.3rem;
   }
 
@@ -729,7 +724,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--dfb-grad);
+  background: var(--dfb-violet);
   color: #fff;
   font-weight: 800;
   font-size: 0.85rem;
@@ -845,7 +840,7 @@ a.dfb-problem:hover {
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 15px;
+  border-radius: var(--dfb-r-lg);
   background: color-mix(in srgb, var(--tint) 22%, transparent);
   color: color-mix(in srgb, var(--tint) 70%, #fff);
   font-size: 1.15rem;
@@ -983,7 +978,7 @@ a.dfb-problem:hover {
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 11px;
+  border-radius: var(--dfb-r-md);
   background: var(--tint);
   color: #fff;
 }
@@ -1009,7 +1004,7 @@ a.dfb-problem:hover {
   align-items: center;
   gap: 6px;
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: var(--dfb-r-md);
   background: #1e1f22;
   color: #dbdee1;
   font:
@@ -1091,19 +1086,8 @@ a.dfb-problem:hover {
   padding: 24px;
   border: 1px solid rgba(var(--dfb-violet-rgb), 0.35);
   border-radius: var(--dfb-r-xl);
-  background:
-    radial-gradient(
-      120% 120% at 100% 0%,
-      rgba(226, 63, 226, 0.14),
-      transparent 55%
-    ),
-    radial-gradient(
-      100% 120% at 0% 100%,
-      rgba(139, 108, 255, 0.18),
-      transparent 60%
-    ),
-    var(--dfb-panel);
-  box-shadow: 0 18px 50px rgba(var(--dfb-violet-rgb), 0.16);
+  background: var(--dfb-panel);
+  box-shadow: var(--dfb-shadow);
   animation: dfb-rise var(--dfb-slow) var(--dfb-ease) backwards;
 }
 
@@ -1171,7 +1155,7 @@ a.dfb-problem:hover {
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 9px;
+  border-radius: var(--dfb-r-sm);
   background: var(--tint);
   color: #fff;
   font-size: 0.72rem;
@@ -1238,7 +1222,7 @@ a.dfb-problem:hover {
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 11px;
+  border-radius: var(--dfb-r-md);
   background: rgba(255, 182, 72, 0.16);
   color: var(--dfb-amber);
 }

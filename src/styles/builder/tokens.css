@@ -7,7 +7,7 @@
    end of <body> and still need them.
 
    The look: the DisFuse dark night sky, brighter and more playful.
-   Color-coded categories, soft gradients, glassy panels, and springy
+   Color-coded categories with flat, solid accents, and springy
    motion that settles instead of snapping.
    ===================================================================== */
 
@@ -25,23 +25,19 @@
   --dfb-dim: var(--df-text-dim, rgba(243, 247, 251, 0.68));
   --dfb-faint: var(--df-text-faint, rgba(243, 247, 251, 0.42));
 
-  --dfb-violet: #8b6cff;
+  --dfb-violet: var(--df-violet, #8b6cff);
   --dfb-violet-rgb: 139, 108, 255;
   --dfb-mint: var(--df-mint, #35d0a0);
   --dfb-amber: var(--df-amber, #ffb648);
   --dfb-pink: var(--df-pink, #e23fe2);
-  --dfb-sky: #4fa8ff;
+  --dfb-sky: var(--df-sky, #4fa8ff);
   --dfb-danger: var(--df-danger, #ff5c5c);
 
-  --dfb-grad: linear-gradient(120deg, #8b6cff 0%, #e23fe2 55%, #ffb648 100%);
-  --dfb-grad-cool: linear-gradient(135deg, #4fa8ff 0%, #8b6cff 100%);
-  --dfb-grad-mint: linear-gradient(135deg, #35d0a0 0%, #4fa8ff 100%);
-
-  --dfb-r-xs: 8px;
-  --dfb-r-sm: 10px;
-  --dfb-r-md: 14px;
-  --dfb-r-lg: 20px;
-  --dfb-r-xl: 28px;
+  --dfb-r-xs: var(--df-r-xs);
+  --dfb-r-sm: var(--df-r-sm);
+  --dfb-r-md: var(--df-r-md);
+  --dfb-r-lg: var(--df-r-lg);
+  --dfb-r-xl: var(--df-r-xl);
 
   --dfb-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
   --dfb-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);

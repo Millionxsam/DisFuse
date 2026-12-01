@@ -123,7 +123,7 @@ function NewVersionModal({ open, onClose, ordered, first }) {
       docs={DOCS.builderVersions}
       title={first ? "Start Version Control" : "New version"}
       icon="fa-solid fa-code-branch"
-      iconColor="var(--dfb-grad-cool)"
+      iconColor="var(--dfb-sky)"
       size="sm"
       footer={
         <>
@@ -369,7 +369,7 @@ export default function VersionsPage() {
       <PageHeader
         docs={DOCS.builderVersions}
         icon="fa-solid fa-code-branch"
-        color="linear-gradient(135deg, #4fa8ff, #8b6cff)"
+        color="#4fa8ff"
         title="Versions"
         subtitle="Snapshots of your whole bot: every command, event and variable. Switch between them, work on one without touching the others, and export whichever you like."
       >
@@ -393,7 +393,7 @@ export default function VersionsPage() {
       ) : !versioned ? (
         <EmptyState
           icon="fa-solid fa-code-branch"
-          color="var(--dfb-grad-cool)"
+          color="var(--dfb-sky)"
           title="This project isn't using versions yet"
           action={
             canManage ? (

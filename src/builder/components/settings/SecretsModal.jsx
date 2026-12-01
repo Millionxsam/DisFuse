@@ -155,7 +155,7 @@ export default function SecretsModal({ open, onClose, onAdded }) {
       title="Secrets"
       subtitle="Private values your bot uses, like API keys"
       icon="fa-solid fa-user-secret"
-      iconColor="linear-gradient(135deg, #ffb648, #e23fe2)"
+      iconColor="#ffb648"
       size="md"
       initialFocus={canAdd ? nameInput : undefined}
       footer={
@@ -180,7 +180,7 @@ export default function SecretsModal({ open, onClose, onAdded }) {
             ))}
           </ul>
         ) : (
-          <EmptyState icon="fa-solid fa-key" color="linear-gradient(135deg, #ffb648, #e23fe2)" title="No secrets yet">
+          <EmptyState icon="fa-solid fa-key" color="#ffb648" title="No secrets yet">
             {canAdd ? "Add your first one below." : "This project doesn't have any secrets."}
           </EmptyState>
         )}

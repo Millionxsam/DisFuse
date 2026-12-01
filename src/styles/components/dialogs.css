@@ -9,7 +9,7 @@ dialog::backdrop {
 }
 
 dialog {
-  border-radius: 1.5rem;
+  border-radius: var(--df-r-xl);
   background-color: rgba(31, 31, 31, 0.897);
   padding: 2vh;
   height: 50vh;

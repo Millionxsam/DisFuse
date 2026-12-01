@@ -130,7 +130,7 @@
   height: 3.4rem;
   border-top-right-radius: calc(var(--df-r-lg) - 1px);
   clip-path: polygon(0 0, 100% 0, 100% 100%);
-  background: linear-gradient(225deg, #8b6cff, #c74fd6);
+  background: var(--df-violet);
   color: white;
   font-size: 14px;
   opacity: 0.85;
@@ -162,7 +162,7 @@
   gap: 0.35rem;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  background: linear-gradient(120deg, rgba(139, 108, 255, 0.25), rgba(226, 63, 226, 0.22));
+  background: rgba(139, 108, 255, 0.22);
   color: #d7caff;
   font-size: 11.5px;
   font-weight: 600;
@@ -235,7 +235,7 @@
   color: var(--df-text-faint);
   display: flex;
   padding: 0 0.75rem 0 2rem;
-  border-radius: 1.5rem;
+  border-radius: var(--df-r-xl);
   align-items: center;
   height: 100%;
   font-style: italic;

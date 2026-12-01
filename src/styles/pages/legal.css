@@ -50,8 +50,7 @@
   display: block;
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, #4aa8f5, var(--df-pink));
-  box-shadow: 0 0 12px rgba(74, 168, 245, 0.6);
+  background: var(--df-sky);
   transition: width 0.1s linear;
 }
 
@@ -63,13 +62,7 @@
   align-items: flex-start;
   gap: 1rem;
   padding: 2.75rem 2.25rem;
-  background:
-    radial-gradient(
-      44rem 22rem at 12% 0%,
-      rgba(var(--main-color-rgb), 0.42),
-      transparent 70%
-    ),
-    var(--df-surface);
+  background: var(--df-surface);
   border: 1px solid var(--df-border);
   border-radius: var(--df-r-xl);
   box-shadow: var(--df-shadow);
@@ -190,7 +183,7 @@ a.df-legal-chip.link:hover {
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
-  background: linear-gradient(180deg, #4aa8f5, var(--df-pink));
+  background: var(--df-sky);
   opacity: 0.75;
 }
 
@@ -360,7 +353,7 @@ a.df-legal-chip.link:hover {
 
 .df-legal-toc a.active {
   background: rgba(var(--main-color-rgb), 0.3);
-  border-left-color: #4aa8f5;
+  border-left-color: var(--df-sky);
   color: white;
   font-weight: 600;
 }
@@ -407,12 +400,7 @@ a.df-legal-chip.link:hover {
 .df-legal-part-head .line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--df-border-strong),
-    transparent
-  );
+  background: var(--df-border-strong);
 }
 
 .df-legal-section {
@@ -517,7 +505,7 @@ button.df-legal-anchor:hover {
   font-family: monospace;
   font-size: 0.88em;
   padding: 0.12em 0.45em;
-  border-radius: 6px;
+  border-radius: var(--df-r-sm);
   background: var(--df-surface-3);
   border: 1px solid var(--df-border);
   color: var(--df-amber);
@@ -547,7 +535,7 @@ button.df-legal-anchor:hover {
   height: 7px;
   border-radius: 2px;
   background: rgba(var(--main-color-rgb), 1);
-  border: 1px solid #4aa8f5;
+  border: 1px solid var(--df-sky);
 }
 
 .df-legal-content ul ul {
@@ -582,11 +570,11 @@ button.df-legal-anchor:hover {
 }
 
 .df-legal-callout.info {
-  border-left-color: #4aa8f5;
+  border-left-color: var(--df-sky);
 }
 
 .df-legal-callout.info > i {
-  color: #4aa8f5;
+  color: var(--df-sky);
 }
 
 .df-legal-callout.warning {

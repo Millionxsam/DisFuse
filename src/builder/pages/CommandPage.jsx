@@ -75,7 +75,7 @@ export default function CommandPage() {
       <PageHeader
         docs={DOCS.builderCommands}
         icon={slash ? "fa-solid fa-slash" : command.kind === "user" ? "fa-solid fa-user" : "fa-solid fa-message"}
-        color={slash ? "linear-gradient(135deg, #35d0a0, #1f8f7a)" : "linear-gradient(135deg, #4fa8ff, #8b6cff)"}
+        color={slash ? "#35d0a0" : "#4fa8ff"}
         eyebrow={slash ? "Slash command" : command.kind === "user" ? "Right-click command on a user" : "Right-click command on a message"}
         title={slash ? `/${command.name}` : command.name}
         subtitle={slash ? command.description : "People find it by right-clicking and opening Apps."}

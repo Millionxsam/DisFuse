@@ -83,7 +83,7 @@
 .workspace-tabs > div {
   background-color: var(--border-color);
   padding: 3px 10px 3px 10px;
-  border-radius: 1rem;
+  border-radius: var(--df-r-lg);
   display: flex;
   gap: 7px;
   align-items: center;
@@ -109,7 +109,7 @@
 
 .workspace-tabs div .buttons i {
   padding: 6px;
-  border-radius: 5px;
+  border-radius: var(--df-r-xs);
 }
 
 .workspace-tabs div .buttons i:hover {

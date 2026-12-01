@@ -26,9 +26,7 @@
   overflow: hidden;
   border: 1px solid var(--df-border);
   border-radius: var(--df-r-xl, 30px);
-  background:
-    radial-gradient(120% 60% at 50% 0%, rgba(var(--main-color-rgb), 0.28), transparent 70%),
-    var(--df-surface);
+  background: var(--df-surface);
   box-shadow: var(--df-shadow-lg);
   color: var(--df-text);
   font-family: "Ubuntu Sans", system-ui, sans-serif;
@@ -179,7 +177,7 @@
 
 .bi-dot--active {
   width: 26px;
-  background: linear-gradient(90deg, #8b6cff, #e23fe2);
+  background: var(--df-violet);
 }
 
 .bi-buttons {
@@ -214,7 +212,7 @@
 }
 
 .bi-button--primary {
-  background: linear-gradient(120deg, #8b6cff, #b14bf0);
+  background: var(--df-violet);
   color: white;
 }
 
@@ -249,7 +247,7 @@
   width: min(360px, 100%);
   padding: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18px;
+  border-radius: var(--df-r-lg);
   background: rgba(5, 9, 19, 0.65);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
 }
@@ -268,7 +266,7 @@
 
 .bi-mock-chip {
   padding: 3px 10px;
-  border-radius: 8px;
+  border-radius: var(--df-r-sm);
   background: rgba(51, 102, 204, 0.35);
   color: #cfe0ff;
   font-family: ui-monospace, Menlo, monospace;
@@ -289,7 +287,7 @@
   padding: 8px 10px;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-left: 3px solid var(--c);
-  border-radius: 12px;
+  border-radius: var(--df-r-md);
   background: rgba(255, 255, 255, 0.04);
   font-size: 0.86rem;
   animation: bi-rise 0.45s var(--df-ease) both;
@@ -301,7 +299,7 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: 8px;
+  border-radius: var(--df-r-sm);
   background: color-mix(in srgb, var(--c) 28%, transparent);
   color: var(--c);
   font-size: 0.8rem;
@@ -329,7 +327,7 @@
 }
 
 .bi-mock-pill--value {
-  background: linear-gradient(120deg, rgba(139, 108, 255, 0.45), rgba(226, 63, 226, 0.35));
+  background: rgba(139, 108, 255, 0.45);
   color: white;
 }
 
@@ -344,7 +342,7 @@
   display: flex;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--df-r-md);
   background: #2b2d31;
   font-size: 0.84rem;
   line-height: 1.7;
@@ -354,7 +352,7 @@
 .bi-mock-message__bar {
   flex: none;
   width: 3px;
-  border-radius: 3px;
+  border-radius: var(--df-r-xs);
   background: #5865f2;
 }
 
@@ -394,7 +392,7 @@
   gap: 6px;
   padding: 16px 8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  border-radius: var(--df-r-lg);
   background: rgba(5, 9, 19, 0.55);
   text-align: center;
   animation: bi-rise 0.45s var(--df-ease) both;
@@ -406,7 +404,7 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: var(--df-r-lg);
   background: color-mix(in srgb, var(--c) 22%, transparent);
   color: var(--c);
   font-size: 1.25rem;
@@ -430,7 +428,7 @@
   gap: 6px;
   padding: 18px 10px;
   border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
-  border-radius: 18px;
+  border-radius: var(--df-r-lg);
   background: rgba(5, 9, 19, 0.55);
   text-align: center;
   animation: bi-rise 0.45s var(--df-ease) both;
@@ -447,12 +445,7 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background:
-    radial-gradient(circle, rgba(139, 108, 255, 0.45), transparent 70%),
-    rgba(5, 9, 19, 0.5);
-  box-shadow:
-    0 0 0 10px rgba(139, 108, 255, 0.08),
-    0 0 0 22px rgba(139, 108, 255, 0.04);
+  background: rgba(139, 108, 255, 0.2);
   color: white;
   font-size: 2.6rem;
   animation: bi-float 3s ease-in-out infinite;
@@ -472,7 +465,7 @@
     border-right: none;
     border-bottom: none;
     border-left: none;
-    border-radius: 24px 24px 0 0;
+    border-radius: var(--df-r-xl) var(--df-r-xl) 0 0;
     animation-name: bi-sheet;
   }
 

@@ -26,7 +26,7 @@
   --main-color-rgb: 1, 79, 152;
   --border-color: rgba(112, 128, 144, 0.233);
   --foreground-color: #001222;
-  --button-radius: 1.3rem;
+  --button-radius: var(--df-r-md);
 
   /* ---- Surfaces ---------------------------------------------------- */
   --df-bg: #00040f;
@@ -45,13 +45,18 @@
   --df-amber: #ffb648;
   --df-mint: #35d0a0;
   --df-pink: #e23fe2;
+  --df-violet: #8b6cff;
+  --df-sky: #4fa8ff;
   --df-danger: #ff5c5c;
 
-  /* ---- Shape ------------------------------------------------------- */
-  --df-r-sm: 10px;
-  --df-r-md: 16px;
-  --df-r-lg: 22px;
-  --df-r-xl: 30px;
+  /* ---- Shape -------------------------------------------------------
+     One radius scale for the whole site, the builder included. Use a
+     step from here rather than a one-off pixel value. */
+  --df-r-xs: 4px;
+  --df-r-sm: 8px;
+  --df-r-md: 12px;
+  --df-r-lg: 16px;
+  --df-r-xl: 24px;
   --df-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --df-shadow-lg: 0 25px 70px rgba(0, 0, 0, 0.55);
   --df-ease: cubic-bezier(0.4, 0, 0.2, 1);

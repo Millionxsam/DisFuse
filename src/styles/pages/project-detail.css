@@ -201,7 +201,7 @@
 
 .df-project-detail .bottom > .reply {
   padding: 0.5rem;
-  border-radius: 7.5px;
+  border-radius: var(--df-r-sm);
 }
 
 .df-project-detail .comment.highlighted,

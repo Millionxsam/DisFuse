@@ -79,7 +79,7 @@ export default function CommandsPage() {
       <PageHeader
         docs={DOCS.builderCommands}
         icon="fa-solid fa-terminal"
-        color="linear-gradient(135deg, #35d0a0, #1f8f7a)"
+        color="#35d0a0"
         title="Commands"
         subtitle="Slash commands people type, and commands in the right-click Apps menu. Your bot sets them up with Discord every time it starts."
       >
@@ -93,7 +93,7 @@ export default function CommandsPage() {
       {builder.commands.length === 0 ? (
         <EmptyState
           icon="fa-solid fa-terminal"
-          color="linear-gradient(135deg, #35d0a0, #4fa8ff)"
+          color="#35d0a0"
           title="No commands yet"
           action={
             canCreate && (

@@ -12,7 +12,7 @@
 
 .project-create-modal input {
   padding: 0.75rem;
-  border-radius: 1.5rem;
+  border-radius: var(--df-r-xl);
   border: 2px solid var(--border-color);
   font-size: 20px;
 }

@@ -13,9 +13,7 @@
   color: white;
   height: auto;
   padding: 3.5rem min(8vw, 5rem) 2rem min(8vw, 5rem);
-  background:
-    linear-gradient(180deg, transparent 0%, rgba(1, 79, 152, 0.08) 100%),
-    var(--df-surface);
+  background: var(--df-surface);
   border-top: 1px solid var(--df-border);
   display: block;
 }

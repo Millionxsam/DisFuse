@@ -6,7 +6,7 @@
 
 .userTag {
   background-color: var(--main-color);
-  border-radius: 1.5rem;
+  border-radius: var(--df-r-xl);
   padding: 5px;
   width: min-content;
   display: flex;
@@ -44,7 +44,7 @@
   display: block;
   opacity: 0;
   height: 0.3vh;
-  border-radius: 10px;
+  border-radius: var(--df-r-md);
   background-color: rgb(152, 174, 196);
   transition: all 0.2s ease;
   box-shadow: 0 0 1rem 0.1rem var(--main-color);

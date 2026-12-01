@@ -307,7 +307,7 @@ button.stat-chip.df-template-like.popped i {
 .df-template-description code {
   background: var(--df-surface-2);
   padding: 0.1rem 0.35rem;
-  border-radius: 6px;
+  border-radius: var(--df-r-sm);
   font-size: 13px;
 }
 
@@ -708,7 +708,7 @@ button.df-template-builder-name:hover i {
   color: inherit;
   background: rgba(127, 127, 127, 0.1);
   border: 1px solid rgba(127, 127, 127, 0.35);
-  border-radius: 10px;
+  border-radius: var(--df-r-md);
   padding: 0.65rem 0.8rem;
 }
 
@@ -736,7 +736,7 @@ button.df-template-builder-name:hover i {
   align-items: flex-start;
   gap: 0.65rem;
   padding: 0.65rem 0.8rem;
-  border-radius: 10px;
+  border-radius: var(--df-r-md);
   border: 1px solid rgba(127, 127, 127, 0.35);
   cursor: pointer;
   line-height: 1.45;
@@ -775,7 +775,7 @@ button.df-template-builder-name:hover i {
   align-items: center;
   gap: 0.75rem;
   padding: 0.7rem 0.8rem;
-  border-radius: 10px;
+  border-radius: var(--df-r-md);
   border: 1px solid rgba(127, 127, 127, 0.35);
   cursor: pointer;
   line-height: 1.45;
@@ -798,13 +798,13 @@ button.df-template-builder-name:hover i {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
+  border-radius: var(--df-r-sm);
   color: #fff;
-  background: linear-gradient(135deg, #ffb648, #ff7a45);
+  background: var(--df-amber);
 }
 
 .df-template-type-builder .df-template-type-icon {
-  background: linear-gradient(135deg, #8b6cff, #e23fe2);
+  background: var(--df-violet);
 }
 
 .df-template-type:has(input:checked) {
@@ -813,7 +813,7 @@ button.df-template-builder-name:hover i {
 }
 
 .df-template-type-builder:has(input:checked) {
-  border-color: #8b6cff;
+  border-color: var(--df-violet);
   background: rgba(139, 108, 255, 0.12);
 }
 

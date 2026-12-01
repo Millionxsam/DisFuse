@@ -50,7 +50,7 @@ export default function CodeModal({ open, onClose }) {
       title="Your bot's code"
       subtitle="This is what DisFuse writes for you. You don't need to read it, but it's here if you're curious."
       icon="fa-solid fa-code"
-      iconColor="var(--dfb-grad-cool)"
+      iconColor="var(--dfb-sky)"
       size="xl"
       flush
       footer={

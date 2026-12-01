@@ -44,12 +44,12 @@
   bottom: 0;
   background-color: #ccc;
   transition: 0.2s;
-  border-radius: 1.5rem;
+  border-radius: var(--df-r-xl);
 }
 
 .slider:before {
   position: absolute;
-  border-radius: 1.5rem;
+  border-radius: var(--df-r-xl);
   content: "";
   height: 26px;
   width: 26px;
