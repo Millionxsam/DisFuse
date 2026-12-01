@@ -22,7 +22,6 @@
   display: flex;
   flex-direction: column;
   width: min(560px, 100%);
-  /* One height for every page, so the footer doesn't jump about. */
   height: min(620px, calc(100dvh - 40px));
   overflow: hidden;
   border: 1px solid var(--df-border);
@@ -216,7 +215,6 @@
 
 .bi-button--primary {
   background: linear-gradient(120deg, #8b6cff, #b14bf0);
-  box-shadow: 0 6px 20px rgba(139, 108, 255, 0.35);
   color: white;
 }
 

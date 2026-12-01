@@ -6,21 +6,9 @@ import DocsLink from "../../../components/DocsLink.jsx";
 import { DOCS, docsUrl } from "../../../config/docs.js";
 import modalThemeColor from "../../../functions/modalThemeColor";
 import { userCache } from "../../../cache.ts";
-import newProjectLottie from "/public/media/lotties/newProjectBot.json";
+import newProjectLottie from "/media/lotties/newProjectBot.json?url";
 import "../../../styles/pages/new-project.css";
 
-/* =====================================================================
-   The pieces the project forms share
-   ---------------------------------------------------------------------
-   New Project, Clone Project and Edit Project all ask for the same
-   things — a bot token, a description, who can see the project and
-   the bot, and the invite permissions — so they're built from these.
-   Styles live in styles/pages/new-project.css, under .np-page.
-   ===================================================================== */
-
-/* Public or private, for both the project and the bot. A project's text
-   depends on its editor: a builder project has commands and steps, and
-   no invited viewers. */
 const VISIBILITY = {
   project: [
     {
