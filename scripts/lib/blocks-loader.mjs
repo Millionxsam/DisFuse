@@ -6,8 +6,9 @@
    couple of TypeScript files. This loader hook (registered by
    ./blocks-node.mjs) makes plain Node accept them:
 
-     - "blockly", "blockly/core" and "blockly/javascript" resolve to
-       small ES module wrappers around Blockly's CommonJS build, so
+     - "blockly", "blockly/core", "blockly/javascript" and the Blockly
+       field plugins resolve to small ES module wrappers around their
+       CommonJS builds, so
        `import * as Blockly from "blockly"` sees the same Blockly the
        rest of the run uses;
      - relative imports without an extension find the .js / .ts file;
@@ -22,7 +23,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const require = createRequire(path.join(root, "package.json"));
 
-const SHIMS = { blockly: "blockly", "blockly/core": "blockly", "blockly/javascript": "blockly/javascript" };
+const SHIMS = {
+  blockly: "blockly",
+  "blockly/core": "blockly",
+  "blockly/javascript": "blockly/javascript",
+  "@blockly/field-colour": "@blockly/field-colour",
+  "@blockly/field-multilineinput": "@blockly/field-multilineinput",
+};
 
 function shimSource(specifier) {
   const target = SHIMS[specifier];

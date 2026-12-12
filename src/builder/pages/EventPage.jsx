@@ -85,11 +85,7 @@ export default function EventPage() {
         <PageHeader
           docs={DOCS.builderEvents}
           icon={def?.icon ?? "fa-solid fa-bolt"}
-          color={
-            category
-              ? `linear-gradient(135deg, ${category.color}, color-mix(in srgb, ${category.color} 55%, #000))`
-              : undefined
-          }
+          color={category ? category.color : undefined}
           eyebrow={def?.label ?? "Unknown event"}
           title={title}
           subtitle={

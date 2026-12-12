@@ -73,7 +73,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 11px;
+  border-radius: var(--dfb-r-md);
   background: var(--pack);
   color: #fff;
 }
@@ -199,7 +199,7 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 13px;
+  border-radius: var(--dfb-r-md);
   background: color-mix(in srgb, var(--tint) 22%, transparent);
   color: var(--tint);
   font-size: 1.1rem;
@@ -256,7 +256,7 @@
 .dfb-pack-help code,
 .dfb-field__help code {
   padding: 1px 5px;
-  border-radius: 6px;
+  border-radius: var(--dfb-r-sm);
   background: rgba(255, 255, 255, 0.07);
   font: 0.8rem var(--dfb-mono);
 }
@@ -370,7 +370,7 @@
   width: 30px;
   height: 30px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--dfb-r-sm);
   background: transparent;
   color: var(--dfb-faint);
   cursor: pointer;
@@ -552,7 +552,7 @@
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 11px;
+  border-radius: var(--dfb-r-md);
   background: var(--pack);
   color: #fff;
   cursor: pointer;
@@ -571,7 +571,7 @@
   width: 36px;
   height: 36px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--dfb-r-sm);
   background: transparent;
   color: var(--dfb-dim);
   cursor: pointer;

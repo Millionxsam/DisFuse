@@ -42,27 +42,11 @@ html:has(.df-home)::before {
   background-color: var(--df-bg);
   background-repeat: no-repeat;
   background-size: cover;
-  background-image:
-    radial-gradient(
-      46rem 34rem at 10% 6%,
-      rgba(1, 79, 152, 0.404),
-      transparent 62%
-    ),
-    radial-gradient(
-      40rem 32rem at 92% 24%,
-      rgba(226, 63, 226, 0.152),
-      transparent 60%
-    ),
-    radial-gradient(
-      42rem 34rem at 14% 62%,
-      rgba(53, 208, 159, 0.142),
-      transparent 60%
-    ),
-    radial-gradient(
-      44rem 36rem at 90% 92%,
-      rgba(1, 79, 152, 0.252),
-      transparent 62%
-    );
+  background-image: radial-gradient(
+    60rem 40rem at 50% 0%,
+    rgba(1, 79, 152, 0.3),
+    transparent 70%
+  );
 }
 
 /* A gradient site theme replaces the home page's glows with the
@@ -96,10 +80,7 @@ html[data-df-site-theme="gradient"]:has(.df-home)::before {
 
 .df-hero-copy h1 span {
   font-family: "Poetsen One", "Ubuntu Sans", sans-serif;
-  background: linear-gradient(100deg, #4aa8f5 0%, var(--df-amber) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--df-sky);
 }
 
 .df-hero-copy p.lead {
@@ -162,8 +143,8 @@ html[data-df-site-theme="gradient"]:has(.df-home)::before {
 }
 
 .df-stat-pill .dot.blue {
-  background: #4aa8f5;
-  box-shadow: 0 0 8px #4aa8f5;
+  background: var(--df-sky);
+  box-shadow: 0 0 8px var(--df-sky);
 }
 
 .df-stat-pill .dot.amber {
@@ -402,7 +383,7 @@ html[data-df-site-theme="gradient"]:has(.df-home)::before {
   width: 1.8rem;
   height: 1.8rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--main-color), var(--df-pink));
+  background: var(--main-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -487,11 +468,7 @@ html[data-df-site-theme="gradient"]:has(.df-home)::before {
 }
 
 .df-cta-inner {
-  background: linear-gradient(
-    120deg,
-    rgba(var(--main-color-rgb), 0.35),
-    rgba(226, 63, 226, 0.14)
-  );
+  background: rgba(var(--main-color-rgb), 0.3);
   border: 1px solid var(--df-border-strong);
   border-radius: var(--df-r-xl);
   padding: 3rem 2rem;

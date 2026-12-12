@@ -361,7 +361,7 @@
 .df-legend i {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: var(--df-r-xs);
   display: inline-block;
 }
 
@@ -505,13 +505,13 @@
   width: 100%;
   height: 100%;
   background: rgba(255, 255, 255, 0.03);
-  border-radius: 5px;
+  border-radius: var(--df-r-xs);
   overflow: hidden;
 }
 
 .df-column .fill {
   width: 100%;
-  border-radius: 5px 5px 0 0;
+  border-radius: var(--df-r-xs) var(--df-r-xs) 0 0;
   transition: height 0.3s var(--df-ease);
 }
 
@@ -586,7 +586,7 @@
 .df-donut-legend li i {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: var(--df-r-xs);
   flex-shrink: 0;
 }
 

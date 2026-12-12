@@ -44,7 +44,7 @@
 
 div.dropdown div.dropdown-content {
   background-color: #1b61a3;
-  border-radius: 1rem;
+  border-radius: var(--df-r-lg);
 }
 
 div.dropdown div.dropdown-content button {
@@ -132,7 +132,7 @@ i.workspacesMenuBtn {
   transition: color 0.3s ease;
   background-color: var(--border-color);
   padding: 0.5rem;
-  border-radius: 10px;
+  border-radius: var(--df-r-md);
   transition: all 0.2s ease;
 }
 
@@ -164,7 +164,7 @@ i.workspacesMenuBtn:hover {
   margin-left: 0.6rem;
   margin-right: -0.6rem;
   background-color: var(--border-color);
-  border-radius: 5px;
+  border-radius: var(--df-r-xs);
   padding: 0.5rem;
   cursor: pointer;
   max-width: 10rem;
@@ -264,7 +264,7 @@ i.workspacesMenuBtn:hover {
   max-width: 130px;
   padding: 0.6rem;
   background-color: var(--border-color);
-  border-radius: 0.4rem;
+  border-radius: var(--df-r-sm);
   height: 2rem;
   width: fit-content;
 }
@@ -277,7 +277,7 @@ i.workspacesMenuBtn:hover {
 
 .blockBuddy-container > div {
   background-color: var(--foreground-color);
-  border-radius: 1rem;
+  border-radius: var(--df-r-lg);
   padding: 1rem;
   text-align: left;
   cursor: pointer;
@@ -343,7 +343,7 @@ dialog.blockBuddy-suggestions[open] button {
   background-color: var(--border-color);
   padding: 5px;
   padding-right: 10px;
-  border-radius: 1rem;
+  border-radius: var(--df-r-lg);
 }
 
 .workspace-navbar .activeUsers ul {
@@ -355,7 +355,7 @@ dialog.blockBuddy-suggestions[open] button {
   padding: 10px;
   z-index: 110;
   background-color: #1b61a3;
-  border-radius: 1rem;
+  border-radius: var(--df-r-lg);
   gap: 5px;
 }
 
@@ -380,7 +380,7 @@ dialog.blockBuddy-suggestions[open] button {
 
 .workspace-navbar .activeUsers img {
   height: 2.5rem;
-  border-radius: 1rem;
+  border-radius: var(--df-r-lg);
   border: 2px solid rgb(44, 192, 44);
 }
 
@@ -389,7 +389,7 @@ dialog.blockBuddy-suggestions[open] button {
   background-color: var(--main-color);
   position: absolute;
   padding: 0.5rem;
-  border-radius: 1rem 1rem 0 0;
+  border-radius: var(--df-r-lg) var(--df-r-lg) 0 0;
   display: flex;
   gap: 0.5rem;
   align-items: center;
@@ -404,7 +404,7 @@ dialog.blockBuddy-suggestions[open] button {
 .newLabel {
   background-color: rgb(255, 27, 27);
   padding: 5px;
-  border-radius: 10px;
+  border-radius: var(--df-r-md);
   font-size: 15px !important;
 }
 

@@ -100,12 +100,13 @@ export function serializeBlocksAsTemplate(blocks, workspace) {
         used.add(model.getId());
 
   const variables = workspace
+    .getVariableMap()
     .getAllVariables()
     .filter((variable) => used.has(variable.getId()))
     .map((variable) => ({
-      name: variable.name,
+      name: variable.getName(),
       id: variable.getId(),
-      ...(variable.type ? { type: variable.type } : {}),
+      ...(variable.getType() ? { type: variable.getType() } : {}),
     }));
 
   return JSON.stringify(
@@ -311,9 +312,10 @@ export function importTemplateBlocks(workspace, data) {
   try {
     /* Declared variables first, so ones the template declares but no
        block happens to use still arrive. */
+    const variableMap = workspace.getVariableMap();
     for (const variable of variables)
-      if (!workspace.getVariable(variable.name, variable.type ?? ""))
-        workspace.createVariable(variable.name, variable.type ?? "");
+      if (!variableMap.getVariable(variable.name, variable.type ?? ""))
+        variableMap.createVariable(variable.name, variable.type ?? "");
 
     for (const block of topBlocks)
       created.push(

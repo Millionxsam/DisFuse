@@ -135,7 +135,7 @@ export default function PreviewBox({ blocks = [], pack = {} }) {
         horizontalLayout: false,
         toolboxPosition: "start",
         css: true,
-        media: "https://blockly-demo.appspot.com/static/media/",
+        media: "/blockly/",
         rtl: false,
         scrollbars: true,
         oneBasedIndex: true,

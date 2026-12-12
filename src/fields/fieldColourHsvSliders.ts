@@ -10,7 +10,8 @@
  */
 
 import * as Blockly from "blockly/core";
-import { FieldColour } from "blockly/core";
+import { FieldColour, installAllBlocks } from "@blockly/field-colour";
+import { javascriptGenerator } from "blockly/javascript";
 
 // Experimental API: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper
 declare interface EyeDropper {
@@ -717,6 +718,9 @@ Blockly.fieldRegistry.register(
   "field_colour_hsv_sliders",
   FieldColourHsvSliders,
 );
+
+// The colour field and colour blocks live in @blockly/field-colour.
+installAllBlocks({ javascript: javascriptGenerator });
 
 // Replace the default palette so every colour field opens this editor.
 Blockly.fieldRegistry.unregister("field_colour");

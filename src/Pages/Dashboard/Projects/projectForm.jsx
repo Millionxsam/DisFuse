@@ -1,26 +1,12 @@
 import { useState } from "react";
-import Lottie from "lottie-react";
 import Swal from "sweetalert2";
 
 import DocsLink from "../../../components/DocsLink.jsx";
 import { DOCS, docsUrl } from "../../../config/docs.js";
 import modalThemeColor from "../../../functions/modalThemeColor";
 import { userCache } from "../../../cache.ts";
-import newProjectLottie from "/public/media/lotties/newProjectBot.json";
 import "../../../styles/pages/new-project.css";
 
-/* =====================================================================
-   The pieces the project forms share
-   ---------------------------------------------------------------------
-   New Project, Clone Project and Edit Project all ask for the same
-   things — a bot token, a description, who can see the project and
-   the bot, and the invite permissions — so they're built from these.
-   Styles live in styles/pages/new-project.css, under .np-page.
-   ===================================================================== */
-
-/* Public or private, for both the project and the bot. A project's text
-   depends on its editor: a builder project has commands and steps, and
-   no invited viewers. */
 const VISIBILITY = {
   project: [
     {
@@ -162,11 +148,6 @@ export function TokenHelp() {
 export function ConnectBot({ token, setToken, loading, onSubmit }) {
   return (
     <section className="np-connect">
-      <Lottie
-        animationData={newProjectLottie}
-        className="np-connect__art"
-        aria-hidden
-      />
       <div className="np-connect__text">
         <h2>Enter your bot token</h2>
         <p>

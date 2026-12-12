@@ -10,15 +10,11 @@
    ===================================================================== */
 
 .df-builder-copy {
-  --df-builder-copy-tint: #8b6cff;
-  --df-builder-copy-art: linear-gradient(135deg, #8b6cff, #e23fe2);
+  --df-builder-copy-tint: var(--df-violet);
 }
 
 .df-builder-copy .df-modal-heading > i {
-  background: var(--df-builder-copy-art);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--df-builder-copy-tint);
 }
 
 .df-modal.df-builder-copy .df-primary-btn.df-builder-copy-go {

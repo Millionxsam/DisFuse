@@ -359,7 +359,7 @@ export default function CollaboratorsPage() {
       <PageHeader
         docs={DOCS.builderCollaborators}
         icon="fa-solid fa-user-group"
-        color="linear-gradient(135deg, #ff6fa8, #8b6cff)"
+        color="#ff6fa8"
         title="Collaborators"
         subtitle={
           isOwner || !list
@@ -438,7 +438,7 @@ export default function CollaboratorsPage() {
             </ul>
 
             {list.collaborators.length === 0 && (
-              <EmptyState icon="fa-solid fa-user-plus" color="linear-gradient(135deg, #ff6fa8, #8b6cff)" title="Just you so far">
+              <EmptyState icon="fa-solid fa-user-plus" color="#ff6fa8" title="Just you so far">
                 {canInvite ? "Search above to add someone. They'll get a notification in their DisFuse inbox, and a Discord DM if they have those turned on." : "Nobody else is on this project yet."}
               </EmptyState>
             )}

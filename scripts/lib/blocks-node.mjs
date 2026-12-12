@@ -27,6 +27,7 @@ export async function loadBlocks() {
   globalThis.DOMParser ??= dom.window.DOMParser;
   globalThis.Element ??= dom.window.Element;
   globalThis.Node ??= dom.window.Node;
+  globalThis.HTMLElement ??= dom.window.HTMLElement;
 
   const Blockly = require("blockly");
   const { javascriptGenerator } = require("blockly/javascript");

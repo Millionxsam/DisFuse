@@ -15,7 +15,7 @@
 }
 
 .dfb-flow__trigger {
-  --tint: #8b6cff;
+  --tint: var(--dfb-violet);
   position: relative;
   display: flex;
   align-items: center;
@@ -23,10 +23,8 @@
   padding: 16px 18px;
   border: 1px solid color-mix(in srgb, var(--tint) 50%, transparent);
   border-radius: var(--dfb-r-lg);
-  background:
-    linear-gradient(120deg, color-mix(in srgb, var(--tint) 26%, transparent), transparent 70%),
-    var(--dfb-card);
-  box-shadow: 0 16px 40px color-mix(in srgb, var(--tint) 18%, transparent);
+  background: color-mix(in srgb, var(--tint) 10%, var(--dfb-card));
+  box-shadow: var(--dfb-shadow-sm);
   animation: dfb-rise var(--dfb-slow) var(--dfb-ease);
 }
 
@@ -36,7 +34,7 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 16px;
+  border-radius: var(--dfb-r-lg);
   background: var(--tint);
   color: #fff;
   font-size: 1.25rem;
@@ -152,7 +150,7 @@
   position: absolute;
   inset: 5px 0;
   border: 2px dashed transparent;
-  border-radius: 12px;
+  border-radius: var(--dfb-r-md);
   transition:
     border-color var(--dfb-fast),
     background var(--dfb-fast);
@@ -209,7 +207,7 @@
 /* ---- A step ------------------------------------------------------------ */
 
 .dfb-step {
-  --tint: #8b6cff;
+  --tint: var(--dfb-violet);
   position: relative;
   border: 1px solid var(--dfb-line);
   border-radius: var(--dfb-r-lg);
@@ -294,7 +292,7 @@
   width: 20px;
   height: 30px;
   margin-left: -6px;
-  border-radius: 6px;
+  border-radius: var(--dfb-r-sm);
   color: var(--dfb-faint);
   cursor: grab;
 }
@@ -314,7 +312,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 12px;
+  border-radius: var(--dfb-r-md);
   background: var(--tint);
   color: #fff;
   font-size: 0.95rem;
@@ -364,7 +362,7 @@
   align-items: flex-start;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 10px;
+  border-radius: var(--dfb-r-md);
   background: rgba(255, 92, 92, 0.1);
   color: #ffb0b0;
   font-size: 0.8rem;
@@ -413,8 +411,8 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  border-radius: 3px;
-  background: linear-gradient(var(--btint), color-mix(in srgb, var(--btint) 20%, transparent));
+  border-radius: var(--dfb-r-xs);
+  background: var(--btint);
 }
 
 .dfb-branch__head {
@@ -491,9 +489,9 @@
 .dfb-handlers {
   margin: -4px 16px 14px;
   padding: 10px 12px;
-  border: 1px dashed color-mix(in srgb, var(--dfb-amber, #ffb648) 45%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--dfb-amber) 45%, transparent);
   border-radius: var(--dfb-r-md);
-  background: color-mix(in srgb, var(--dfb-amber, #ffb648) 6%, transparent);
+  background: color-mix(in srgb, var(--dfb-amber) 6%, transparent);
   animation: dfb-rise var(--dfb-mid) var(--dfb-ease) backwards;
 }
 
@@ -508,7 +506,7 @@
 }
 
 .dfb-handlers__title i {
-  color: var(--dfb-amber, #ffb648);
+  color: var(--dfb-amber);
 }
 
 .dfb-handlers__list {
@@ -556,7 +554,7 @@
 
 .dfb-handlers__id {
   padding: 1px 6px;
-  border-radius: 6px;
+  border-radius: var(--dfb-r-sm);
   background: rgba(255, 255, 255, 0.06);
   color: var(--dfb-dim);
   font: 0.78rem var(--dfb-mono);
@@ -572,7 +570,7 @@
 .dfb-handlers--source {
   margin: 12px 0 0;
   border-style: solid;
-  border-color: color-mix(in srgb, var(--dfb-amber, #ffb648) 30%, transparent);
+  border-color: color-mix(in srgb, var(--dfb-amber) 30%, transparent);
   animation: none;
 }
 
@@ -799,7 +797,7 @@
 /* ---- Value pills ------------------------------------------------------- */
 
 .dfb-pill {
-  --pill: #8b6cff;
+  --pill: var(--dfb-violet);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -836,7 +834,7 @@
 }
 
 .dfb-pill--invalid {
-  --pill: #ff5c5c;
+  --pill: var(--dfb-danger);
   border-style: dashed;
 }
 
@@ -964,14 +962,14 @@
 }
 
 .dfb-vpick__item {
-  --pill: #8b6cff;
+  --pill: var(--dfb-violet);
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
   padding: 8px 8px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--dfb-r-md);
   background: transparent;
   color: var(--dfb-text);
   font: 600 0.88rem var(--dfb-font);
@@ -1058,9 +1056,7 @@
   padding: 12px;
   border: 1px solid var(--dfb-line-strong);
   border-radius: var(--dfb-r-md);
-  background:
-    radial-gradient(120% 140% at 0% 0%, rgba(var(--dfb-violet-rgb), 0.12), transparent 60%),
-    rgba(3, 8, 20, 0.45);
+  background: rgba(3, 8, 20, 0.45);
 }
 
 .dfb-special__preview {

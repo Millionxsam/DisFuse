@@ -156,7 +156,7 @@ export function NewCommandModal({ open, onClose }) {
       title="New command"
       subtitle="Commands are registered with Discord by your bot when it starts."
       icon="fa-solid fa-terminal"
-      iconColor="var(--dfb-grad-mint)"
+      iconColor="var(--dfb-mint)"
       size="md"
       footer={
         <>
@@ -326,7 +326,7 @@ export function AddOptionModal({ open, onClose, command, parent }) {
       title={parent?.type === 2 ? "New subcommand" : "Add to the command"}
       subtitle={parent?.type === 2 ? `Inside ${parent.name}.` : "Options are the extra things people fill in when they use the command."}
       icon="fa-solid fa-sliders"
-      iconColor="var(--dfb-grad-cool)"
+      iconColor="var(--dfb-sky)"
       size="lg"
       footer={
         <>

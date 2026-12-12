@@ -3,13 +3,11 @@ import * as Blockly from "blockly";
 /* =====================================================================
    Paste where the cursor is
    ---------------------------------------------------------------------
-   The cross-tab copy/paste plugin stores the copied block with the
-   coordinates it was copied from, and pastes it back there — usually
-   somewhere off screen. This swaps the plugin's "Paste" menu item and
-   Ctrl/Cmd+V shortcut for ones that drop the block at the pointer:
-
-     - from the right-click menu, where the menu was opened;
-     - from the keyboard, where the mouse currently is over the canvas.
+   The cross-tab copy/paste plugin's "Paste" menu item drops the block
+   where the menu was opened, but its Ctrl/Cmd+V shortcut pastes it back
+   where it was copied from — usually somewhere off screen. This swaps
+   the shortcut for one that drops the block where the mouse currently
+   is over the canvas.
 
    When the pointer isn't over the canvas (it left, or never arrived),
    the plugin's original behaviour is kept and the block goes back to
@@ -17,18 +15,26 @@ import * as Blockly from "blockly";
    ===================================================================== */
 
 const STASH_KEY = "blocklyStash";
-const MENU_ITEM_ID = "blockPasteFromStorage";
 const SHORTCUT_NAME = "paste";
 
-/** workspace -> { cursor, menu } in client (screen) coordinates. */
+/** workspace -> { cursor } in client (screen) coordinates. */
 const pointers = new WeakMap();
 
 function readStash() {
+  let stash;
   try {
-    return JSON.parse(localStorage.getItem(STASH_KEY));
+    stash = JSON.parse(localStorage.getItem(STASH_KEY));
   } catch {
     return null;
   }
+  /* Older versions of the plugin stored only the block's state. */
+  if (stash?.saveInfo)
+    return {
+      paster: Blockly.clipboard.BlockPaster.TYPE,
+      blockState: stash.saveInfo,
+      typeCounts: stash.typeCounts,
+    };
+  return stash?.paster ? stash : null;
 }
 
 function toWorkspaceCoordinate(workspace, point) {
@@ -40,25 +46,14 @@ function toWorkspaceCoordinate(workspace, point) {
 }
 
 function pasteStash(workspace, point, typeErrorCallback) {
-  const stash = readStash();
-  if (!stash?.saveInfo) return;
+  const copyData = readStash();
+  if (!copyData) return;
 
   const coordinate = toWorkspaceCoordinate(workspace, point);
 
   try {
-    if (coordinate) {
-      Blockly.clipboard.paste(
-        {
-          paster: Blockly.clipboard.BlockPaster.TYPE,
-          blockState: stash.saveInfo,
-          typeCounts: stash.typeCounts,
-        },
-        workspace,
-        coordinate,
-      );
-    } else {
-      workspace.paste(stash.saveInfo);
-    }
+    if (coordinate) Blockly.clipboard.paste(copyData, workspace, coordinate);
+    else Blockly.clipboard.paste(copyData, workspace);
   } catch (error) {
     if (error instanceof TypeError && typeErrorCallback) typeErrorCallback();
     else throw error;
@@ -66,39 +61,31 @@ function pasteStash(workspace, point, typeErrorCallback) {
 }
 
 /**
- * Replaces the paste callbacks the plugin registered. Call after
+ * Replaces the paste shortcut the plugin registered. Call after
  * `CrossTabCopyPaste.init`.
  */
 function overridePasteCallbacks(typeErrorCallback) {
-  const menuItem = Blockly.ContextMenuRegistry.registry.getItem(MENU_ITEM_ID);
-  if (menuItem)
-    menuItem.callback = (scope) =>
-      pasteStash(
-        scope.workspace,
-        pointers.get(scope.workspace)?.menu,
-        typeErrorCallback,
-      );
-
   /* `getRegistry` hands back copies, so the shortcut is re-registered
      over itself. Its key mappings are stored separately and stay. */
   const shortcut =
     Blockly.ShortcutRegistry.registry.getRegistry()[SHORTCUT_NAME];
-  if (shortcut)
+  if (shortcut) {
+    const { keyCodes: _keyCodes, ...rest } = shortcut;
     Blockly.ShortcutRegistry.registry.register(
       {
-        ...shortcut,
+        ...rest,
         callback: (workspace, e) => {
           e.preventDefault();
-          pasteStash(
-            workspace,
-            pointers.get(workspace)?.cursor,
-            typeErrorCallback,
-          );
+          /* From the flyout, paste into the main workspace. */
+          const target = workspace.isFlyout ? workspace.targetWorkspace : workspace;
+          if (!target) return false;
+          pasteStash(target, pointers.get(target)?.cursor, typeErrorCallback);
           return true;
         },
       },
       true,
     );
+  }
 }
 
 /**
@@ -109,7 +96,7 @@ export default function enablePasteAtCursor(workspace, typeErrorCallback) {
   overridePasteCallbacks(typeErrorCallback);
 
   const target = workspace.getParentSvg();
-  const state = { cursor: null, menu: null };
+  const state = { cursor: null };
   pointers.set(workspace, state);
 
   const onMove = (e) => {
@@ -117,7 +104,6 @@ export default function enablePasteAtCursor(workspace, typeErrorCallback) {
   };
   const onDown = (e) => {
     state.cursor = { x: e.clientX, y: e.clientY };
-    state.menu = state.cursor;
   };
   const onLeave = () => {
     state.cursor = null;

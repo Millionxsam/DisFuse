@@ -147,7 +147,7 @@ export default function MessageBuilder({ open, onClose, value, onChange, scope =
       title={`Message builder: ${title}`}
       subtitle="Build the message piece by piece. The preview shows what people will see."
       icon="fa-solid fa-message"
-      iconColor="linear-gradient(135deg, #26a4af, #4fa8ff)"
+      iconColor="#26a4af"
       size="full"
       flush
       footer={

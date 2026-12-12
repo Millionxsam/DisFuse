@@ -578,7 +578,7 @@
   gap: 0.45rem;
   padding: 0.45rem 0.85rem;
   border-radius: var(--df-r-sm);
-  background: #8b6cff;
+  background: var(--df-violet);
   color: white;
   font-size: 13.5px;
   font-weight: 600;

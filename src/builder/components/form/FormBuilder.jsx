@@ -58,7 +58,7 @@ export default function FormBuilder({ open, onClose, value, onChange, scope = {}
       title="Form builder"
       subtitle="A pop-up form people fill in. Read their answers in the “When a form is submitted” event."
       icon="fa-solid fa-window-maximize"
-      iconColor="linear-gradient(135deg, #1a8793, #35d0a0)"
+      iconColor="#1a8793"
       size="full"
       flush
       footer={

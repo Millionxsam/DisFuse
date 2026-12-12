@@ -1,5 +1,5 @@
 import * as Blockly from "blockly";
-import javascript from "blockly/javascript";
+import * as javascript from "blockly/javascript";
 import { FieldColourHsvSliders } from "../../../../fields/fieldColourHsvSliders";
 
 function randomColor() {

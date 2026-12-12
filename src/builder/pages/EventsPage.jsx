@@ -73,7 +73,7 @@ export function NewEventModal({ open, onClose }) {
       title={chosen ? "Name your event" : "Add an event"}
       subtitle={chosen ? "Give it a label so you can tell your events apart. The bot never uses it." : "What should your bot react to?"}
       icon="fa-solid fa-bolt"
-      iconColor="linear-gradient(135deg, #ffb648, #ff7a45)"
+      iconColor="#ffb648"
       size={chosen ? "md" : "xl"}
       flush={!chosen}
       footer={
@@ -137,7 +137,7 @@ export default function EventsPage() {
     <PageLayout crumbs={[{ label: "Events", icon: "fa-solid fa-bolt" }]}>
       <PageHeader
         icon="fa-solid fa-bolt"
-        color="linear-gradient(135deg, #ffb648, #ff7a45)"
+        color="#ffb648"
         title="Events"
         subtitle="Things that happen on Discord, and what your bot does when they do."
         docs={DOCS.builderEvents}
@@ -152,7 +152,7 @@ export default function EventsPage() {
       {!builder.events.length ? (
         <EmptyState
           icon="fa-solid fa-bolt"
-          color="linear-gradient(135deg, #ffb648, #e23fe2)"
+          color="#ffb648"
           title="No events yet"
           action={
             canCreate && (

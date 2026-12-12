@@ -91,7 +91,7 @@
 
 .dfb-member--owner {
   border-color: rgba(255, 182, 72, 0.28);
-  background: linear-gradient(120deg, rgba(255, 182, 72, 0.08), transparent 60%), var(--dfb-card);
+  background: var(--dfb-card);
 }
 
 .dfb-member--open {
@@ -268,7 +268,7 @@
 }
 
 .dfb-perms__group {
-  --tint: #8b6cff;
+  --tint: var(--dfb-violet);
   min-width: 0;
   margin: 0;
   padding: 0 14px 12px;
@@ -297,7 +297,7 @@
   flex: none;
   width: 30px;
   height: 30px;
-  border-radius: 10px;
+  border-radius: var(--dfb-r-md);
   background: color-mix(in srgb, var(--tint) 22%, transparent);
   color: color-mix(in srgb, var(--tint) 70%, #fff);
   font-size: 0.85rem;

@@ -106,7 +106,7 @@ export default function OptionPage() {
       <PageHeader
         docs={DOCS.builderCommands}
         icon={type?.icon}
-        color={structural ? `linear-gradient(135deg, ${TINTS[option.type]}, #3d2a8c)` : "linear-gradient(135deg, #4fa8ff, #2b5fa8)"}
+        color={structural ? TINTS[option.type] : "#4fa8ff"}
         eyebrow={`${type?.label} in ${commandPath.split(" ").slice(0, -1).join(" ")}`}
         title={structural ? commandPath : option.name}
         subtitle={option.description}

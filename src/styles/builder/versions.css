@@ -46,7 +46,7 @@
   min-width: 50px;
   height: 50px;
   padding: 0 8px;
-  border-radius: 15px;
+  border-radius: var(--dfb-r-lg);
   background: color-mix(in srgb, var(--tint) 22%, transparent);
   color: color-mix(in srgb, var(--tint) 70%, #fff);
   font-family: var(--dfb-display);

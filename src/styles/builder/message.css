@@ -132,8 +132,8 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #26a4af, #4fa8ff);
+  border-radius: var(--dfb-r-md);
+  background: #26a4af;
   color: #fff;
 }
 
@@ -189,8 +189,8 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 9px;
-  background: var(--dfb-grad-cool);
+  border-radius: var(--dfb-r-sm);
+  background: var(--dfb-sky);
   color: #fff;
   font-size: 0.8rem;
 }
@@ -252,7 +252,7 @@
   align-items: center;
   gap: 4px;
   border: 1px solid var(--dfb-line);
-  border-radius: 12px;
+  border-radius: var(--dfb-r-md);
   background: rgba(255, 255, 255, 0.03);
   transition:
     border-color var(--dfb-fast),
@@ -296,7 +296,7 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 9px;
+  border-radius: var(--dfb-r-sm);
   background: rgba(38, 164, 175, 0.22);
   color: #7ee0e8;
   font-size: 0.78rem;
@@ -347,7 +347,7 @@
   justify-self: start;
   padding: 7px 11px;
   border: 1px dashed var(--dfb-line-strong);
-  border-radius: 10px;
+  border-radius: var(--dfb-r-md);
   background: transparent;
   color: var(--dfb-dim);
   font: 650 0.8rem var(--dfb-font);
@@ -415,7 +415,7 @@
   display: flex;
   gap: 8px;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--dfb-r-sm);
   background: rgba(240, 178, 50, 0.12);
   color: #f0c674;
   font-size: 0.8rem;

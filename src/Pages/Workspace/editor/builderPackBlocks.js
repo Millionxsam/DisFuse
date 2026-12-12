@@ -127,7 +127,8 @@ export function createBuilderPackBlocks({ Blockly, javascriptGenerator, Order })
         row.appendField(new Blockly.FieldDropdown(options.length ? options : [["", ""]]), spec.key);
         if (options.some(([, value]) => value === spec.default)) block.setFieldValue(spec.default, spec.key);
       } else {
-        const Field = spec.kind === "code" && Blockly.FieldMultilineInput ? Blockly.FieldMultilineInput : Blockly.FieldTextInput;
+        const Multiline = Blockly.registry.getClass(Blockly.registry.Type.FIELD, "field_multilinetext", false);
+        const Field = spec.kind === "code" && Multiline ? Multiline : Blockly.FieldTextInput;
         row.appendField(new Field(String(spec.default ?? "")), spec.key);
       }
     }
