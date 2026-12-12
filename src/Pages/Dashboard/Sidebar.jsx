@@ -136,6 +136,10 @@ export default function Sidebar() {
               <span>DisFuse</span>
             </Link>
           </div>
+          <Link to="/app" className="df-sidebar-app">
+            <i className="fa-solid fa-download"></i>
+            <span>Download the app</span>
+          </Link>
           {sidebarLinks}
         </div>
 

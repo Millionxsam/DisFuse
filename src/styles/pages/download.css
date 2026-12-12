@@ -1,0 +1,180 @@
+/* The /app download page. It stands on its own, outside the dashboard
+   shell, so everything here is prefixed and imported by the page. */
+
+.df-download {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 5rem 1.25rem 2.5rem;
+  background:
+    radial-gradient(60rem 30rem at 50% -10%, rgba(var(--main-color-rgb), 0.35), transparent 70%),
+    var(--df-bg);
+  color: var(--df-text);
+  position: relative;
+}
+
+.df-download-brand {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--df-text);
+  font-family: "Poetsen One", "Ubuntu Sans", sans-serif;
+  font-size: 19px;
+}
+
+.df-download-brand img {
+  height: 2.1rem;
+}
+
+.df-download-card {
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 2rem 2rem;
+  background: rgba(10, 21, 38, 0.75);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-r-xl);
+  box-shadow: var(--df-shadow-lg);
+}
+
+.df-download-logo {
+  width: 5.5rem;
+  margin-bottom: 1rem;
+}
+
+.df-download-card h1 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+
+.df-download-lead {
+  color: var(--df-text-dim);
+  line-height: 1.5;
+  margin: 0 0 1.75rem;
+}
+
+.df-download-status {
+  color: var(--df-text-dim);
+  padding: 1rem 0;
+}
+
+.df-download-status a,
+.df-download-all {
+  color: #6fb6ff;
+}
+
+.df-download-primary {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: var(--df-r-md);
+  background: var(--main-color);
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  transition: transform 0.15s var(--df-ease), filter 0.15s var(--df-ease);
+}
+
+.df-download-primary:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.df-download-primary i {
+  font-size: 1.7rem;
+}
+
+.df-download-primary small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.df-download-others {
+  width: 100%;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.df-download-others h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--df-text-faint);
+  margin: 0 0 0.6rem;
+}
+
+.df-download-others ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.df-download-others li a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--df-r-sm);
+  border: 1px solid var(--df-border);
+  color: var(--df-text);
+  transition: background 0.15s ease;
+}
+
+.df-download-others li a:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.df-download-others li a i:first-child {
+  width: 1.1rem;
+  text-align: center;
+}
+
+.df-download-others .note,
+.df-download-others .size {
+  color: var(--df-text-faint);
+  font-size: 13px;
+}
+
+.df-download-others .size {
+  margin-left: auto;
+}
+
+.df-download-all {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 14px;
+}
+
+.df-download-back {
+  color: var(--df-text-dim);
+  font-size: 14px;
+}
+
+.df-download-back:hover {
+  color: white;
+}
+
+@media (max-width: 520px) {
+  .df-download-card {
+    padding: 2rem 1.25rem 1.5rem;
+  }
+  .df-download-others .note {
+    display: none;
+  }
+}

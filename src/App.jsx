@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Route, Routes, Navigate } from "react-router-dom";
 import WorkspaceGate from "./Pages/Workspace/WorkspaceGate.jsx";
 import Home from "./Pages/Home";
+import Download from "./Pages/Download";
 import Navbar from "./components/Navbar";
 import Auth from "./Auth";
 import Sidebar from "./Pages/Dashboard/Sidebar";
@@ -112,6 +113,8 @@ export default function App() {
             <Footer key={2} />,
           ]}
         />
+
+        <Route path="/app" element={<Download />} />
 
         <Route
           path="/dashboard/projects"
