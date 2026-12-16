@@ -14,6 +14,7 @@ import {
 } from "../functions/dfFile";
 import { refreshProjectWorkspaces } from "../functions/projectData";
 import { loadWorkspaceState } from "../functions/workspaceState.js";
+import { mergeVariableLists } from "../functions/sharedVariables.js";
 import {
   pickVersionAndScope,
   workspacesForChoice,
@@ -592,6 +593,16 @@ export default function WorkspaceBar({
       ...modalThemeColor(userCache.user),
     }).then((result) => {
       if (result.isDismissed) return;
+
+      /* Every workspace of the project shares its variables, so they all
+         stay; the file's own are added, numbered if a name is taken. */
+      wsData.variables = mergeVariableLists([
+        workspace
+          .getVariableMap()
+          .getAllVariables()
+          .map((variable) => variable.save()),
+        wsData.variables,
+      ]);
 
       /* Loaded without touching the backpack: a file can carry the
          backpack of whoever saved it, and that shouldn't replace yours. */

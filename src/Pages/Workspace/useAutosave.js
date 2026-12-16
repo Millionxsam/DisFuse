@@ -211,6 +211,42 @@ export default function useAutosave({
   );
 
   /**
+   * Saves another workspace (tab) of the open version, in the same queue
+   * as the open one, so `flush` waits for it too. Used to give every tab
+   * the project's variables.
+   */
+  const saveWorkspace = useCallback(
+    (workspaceId, data) => {
+      if (!socket || !workspaceId) return Promise.resolve(null);
+
+      const payload = {
+        projectId,
+        data,
+        event: null,
+        workspaceId,
+        ...(versionRef.current?._id
+          ? { versionId: String(versionRef.current._id) }
+          : {}),
+      };
+
+      queue.current = queue.current
+        .catch(() => {})
+        .then(() => emitSave(socket, payload))
+        .then((saved) => {
+          onSavedRef.current?.(saved);
+          return saved;
+        })
+        .catch((error) => {
+          onErrorRef.current?.(error);
+          return null;
+        });
+
+      return queue.current;
+    },
+    [projectId, socket, versionRef],
+  );
+
+  /**
    * Records a change, and saves once enough have built up — or once the
    * user stops for a moment.
    */
@@ -287,5 +323,5 @@ export default function useAutosave({
 
   useEffect(() => clearIdleTimer, [clearIdleTimer]);
 
-  return { attach, noteChange, save, flush, hasUnsaved };
+  return { attach, noteChange, save, saveWorkspace, flush, hasUnsaved };
 }

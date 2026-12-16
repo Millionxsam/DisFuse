@@ -11,6 +11,7 @@ import { timeOfDayBlocks, timeOfDayHelpers } from "../blocks/lib/timeOfDay.js";
 import insightsCode from "./insightsCode";
 import { format } from "./pretty";
 import { parseDfWorkspaceData } from "./dfFile";
+import { mergeVariableLists } from "./sharedVariables.js";
 
 hljs.registerLanguage("javascript", javascript);
 
@@ -207,7 +208,6 @@ export function buildWorkspaceFromData(workspaces = []) {
   const tempWorkspace = Blockly.inject(document.querySelector(".invisibleWs"));
 
   const combined = { blocks: { blocks: [] }, variables: [] };
-  const seenVariables = new Set();
 
   workspaces.forEach(ws => {
     if (!ws?.data?.length) return;
@@ -222,12 +222,9 @@ export function buildWorkspaceFromData(workspaces = []) {
     combined.blocks.blocks.push(...(parsed.blocks?.blocks || []));
 
     /* Variables travel with the blocks that use them; without them a
-       merged workspace can't be loaded back. */
-    (parsed.variables || []).forEach(variable => {
-      if (seenVariables.has(variable.id)) return;
-      seenVariables.add(variable.id);
-      combined.variables.push(variable);
-    });
+       merged workspace can't be loaded back. Every workspace shares
+       them, but one saved before that can have a name another uses. */
+    combined.variables = mergeVariableLists([combined.variables, parsed.variables]);
   });
 
   if (!combined.variables.length) delete combined.variables;
@@ -269,36 +266,10 @@ export function getWholeProjectWorkspace(project, currentWorkspace, workspaceId)
       // Blocks point at their variables by id, so the variables of every
       // workspace have to come along too. Without them Blockly makes up a new
       // name for each one and the exported code loses the original names
-      mergeVariables(tempData.variables, data.variables);
+      tempData.variables = mergeVariableLists([tempData.variables, data.variables]);
     });
 
   Blockly.serialization.workspaces.load(tempData, tempWorkspace);
 
   return tempWorkspace;
-}
-
-/**
- * Adds the variables of another workspace to the ones already merged. Blockly
- * refuses to load two variables that share a name, so variables that clash with
- * one from another workspace are numbered instead. Their ids stay the same, so
- * the blocks using them still work.
- */
-function mergeVariables(variables, otherVariables = []) {
-  otherVariables.forEach(variable => {
-    if (!variable?.id) return;
-    if (variables.some(v => v.id === variable.id)) return;
-
-    const taken = name =>
-      variables.some(
-        v =>
-          (v.type || "") === (variable.type || "") &&
-          `${v.name}`.toLowerCase() === `${name}`.toLowerCase(),
-      );
-
-    let name = variable.name;
-
-    for (let i = 2; taken(name); i++) name = `${variable.name}${i}`;
-
-    variables.push({ ...variable, name });
-  });
 }

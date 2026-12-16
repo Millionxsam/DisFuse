@@ -41,8 +41,16 @@ import {
 } from "../../functions/templateBlocks.js";
 import {
   createVersionWorkspace,
+  getVersion,
   recallActiveVersion,
 } from "../../api/versions.js";
+import {
+  mergeVariableLists,
+  projectVariables,
+  readWorkspaceState,
+  sameVariables,
+  withVariables,
+} from "../../functions/sharedVariables.js";
 
 import useAutosave from "./useAutosave.js";
 import useBlocklyEditor from "./useBlocklyEditor.js";
@@ -58,6 +66,10 @@ import {
   registerProjectCustomBlocks,
 } from "./editor/customBlocks.js";
 import checkProject, { warnAboutBotToken } from "./editor/projectGuards.js";
+import {
+  VARIABLE_EVENTS,
+  createVariableSync,
+} from "./editor/sharedVariables.js";
 import {
   askForFirstWorkspaceName,
   askToMigrateToSubWorkspaces,
@@ -119,6 +131,44 @@ const RESERVED_WORDS =
    same; what changed is that each part of it can now be read on its own.
    ===================================================================== */
 
+/** `workspaces` with one workspace's saved data replaced. */
+function withWorkspaceData(workspaces, workspaceId, data) {
+  return workspaces?.map((ws) =>
+    String(ws._id) === String(workspaceId) ? { ...ws, data } : ws,
+  );
+}
+
+/**
+ * A workspace's saved data, to open with the variables every workspace
+ * of the project shares instead of only its own.
+ */
+function withSharedVariables(data, workspaces) {
+  const state = readWorkspaceState(data);
+  /* Unreadable: loaded as it is, so the editor reports it. */
+  if (!state) return data;
+
+  const variables = mergeVariableLists([
+    projectVariables(workspaces),
+    state.variables,
+  ]);
+
+  return JSON.stringify(withVariables(state, variables));
+}
+
+/**
+ * Whether any workspace was saved without the variables they all share:
+ * a project from before they were shared, or one a variable change
+ * didn't reach.
+ */
+function variablesOutOfStep(workspaces = []) {
+  const shared = projectVariables(workspaces);
+
+  return (workspaces ?? []).some((ws) => {
+    const state = readWorkspaceState(ws.data);
+    return state && !sameVariables(shared, state.variables);
+  });
+}
+
 export default function Workspace() {
   const { projectId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -167,7 +217,7 @@ export default function Workspace() {
     },
     onUserLeave: (leaving) => presence.current?.forget(leaving.id),
     /* Another device is taking over: get everything saved first. */
-    onKicked: () => autosave.flush(),
+    onKicked: () => flushSaves(),
   });
 
   const project = session.project;
@@ -251,6 +301,78 @@ export default function Workspace() {
     },
   });
 
+  /* ---- Variables every workspace shares ----------------------------- */
+
+  /* Created once; what it calls is read from here on every render, so
+     it never works with a stale project or version. */
+  const syncDeps = useRef({});
+  syncDeps.current = { autosave, session };
+
+  const [variableSync] = useState(() =>
+    createVariableSync({
+      getWorkspace: () => editorWorkspace.current,
+      getCurrentId: () => currentWorkspace.current?._id,
+      fetchWorkspaces: async () =>
+        activeVersion.current
+          ? (await getVersion(projectId, activeVersion.current._id))
+              ?.workspaces
+          : (await api.get(`/projects/${projectId}`).then(data))?.workspaces,
+      saveWorkspace: (workspaceId, workspaceData) => {
+        const { autosave: saver, session: current } = syncDeps.current;
+
+        /* Our copy of that tab has to have it too: switching tab on a
+           Version Control project opens it from this copy. */
+        current.setProject((project) => ({
+          ...project,
+          workspaces: withWorkspaceData(
+            project.workspaces,
+            workspaceId,
+            workspaceData,
+          ),
+        }));
+
+        if (activeVersion.current)
+          activeVersion.current = {
+            ...activeVersion.current,
+            workspaces: withWorkspaceData(
+              activeVersion.current.workspaces,
+              workspaceId,
+              workspaceData,
+            ),
+          };
+
+        return saver.saveWorkspace(workspaceId, workspaceData);
+      },
+      saveCurrent: () => syncDeps.current.autosave.save(null),
+      onKept: (kept) =>
+        Swal.fire({
+          ...modalColors,
+          toast: true,
+          position: "top-right",
+          icon: "info",
+          title: "Variable kept",
+          text: kept
+            .map(
+              ({ name, workspaces }) =>
+                `"${name}" is still used in ${workspaces
+                  .map((ws) => `"${ws}"`)
+                  .join(", ")}, so it wasn't deleted.`,
+            )
+            .join(" "),
+          timer: 7000,
+          timerProgressBar: true,
+          showConfirmButton: false,
+        }),
+    }),
+  );
+  useEffect(() => () => variableSync.dispose(), [variableSync]);
+
+  /** Everything waiting to be saved, saved. Before leaving a tab. */
+  const flushSaves = useCallback(async () => {
+    await variableSync.flush();
+    await syncDeps.current.autosave.flush();
+  }, [variableSync]);
+
   /* ---- The editor -------------------------------------------------- */
 
   /** The serialised top blocks of every workspace except the one on screen. */
@@ -264,13 +386,18 @@ export default function Workspace() {
     toolbox,
     settings: user?.settings?.workspace,
     optimization: user?.settings?.optimization,
-    onProjectChange: (event) => autosave.noteChange(event),
+    onProjectChange: (event) => {
+      autosave.noteChange(event);
+      variableSync.noteEvent(event);
+    },
     onSelect: (blockId) => session.announceSelection(blockId),
     onAnyChange: () => presence.current?.onWorkspaceChange(),
     onHousekeeping: (workspace) =>
       setBlockCount(workspace.getAllBlocks(false).length),
     getOtherBlockTypes: () => blockTypesIn(otherWorkspaceBlocks()),
   });
+  const editorWorkspace = useRef(null);
+  editorWorkspace.current = editor.workspaceRef.current;
 
   /* The database dropdowns list databases created in any tab, not only
      the one on screen. */
@@ -412,16 +539,24 @@ export default function Workspace() {
            pointing at a block that is no longer on the canvas. */
         closeMessagePreview();
         closeModalPreview();
-        editor.loadBlocks(target.data);
+        editor.loadBlocks(withSharedVariables(target.data, list));
+
+        if (variablesOutOfStep(list)) variableSync.sync();
       }
     },
-    [editor, reloadContextMenus, session.project, setSearchParams],
+    [
+      editor,
+      reloadContextMenus,
+      session.project,
+      setSearchParams,
+      variableSync,
+    ],
   );
 
   /** Switching tab, from the tab bar. */
   const loadTab = useCallback(
     async (index) => {
-      await autosave.flush();
+      await flushSaves();
 
       if (activeVersion.current) {
         await openWorkspace(session.project?.workspaces, { index });
@@ -450,7 +585,7 @@ export default function Workspace() {
         });
       }
     },
-    [autosave, modalColors, openWorkspace, projectId, session],
+    [flushSaves, modalColors, openWorkspace, projectId, session],
   );
 
   /* ---- Version Control ---------------------------------------------- */
@@ -458,7 +593,7 @@ export default function Workspace() {
   const versions = useVersionControl({
     projectId,
     activeVersion,
-    flushAutosave: autosave.flush,
+    flushAutosave: flushSaves,
     openWorkspace,
     setProject: session.setProject,
     setSearchParams,
@@ -625,7 +760,12 @@ export default function Workspace() {
     presence.current = createPresenceLabels(workspace);
     presence.current.setUsers(session.activeUsers);
 
-    editor.loadBlocks(currentWorkspace.current?.data);
+    editor.loadBlocks(
+      withSharedVariables(
+        currentWorkspace.current?.data,
+        session.project?.workspaces,
+      ),
+    );
 
     /* The bot token used to be a block. It now lives in project settings,
        and any left over in an old project would generate a second login. */
@@ -633,6 +773,9 @@ export default function Workspace() {
       if (block.type === "main_token") block.dispose(false, false);
 
     reloadContextMenus();
+
+    /* Converts a project whose workspaces each had their own variables. */
+    if (variablesOutOfStep(session.project?.workspaces)) variableSync.sync();
 
     updateCode(workspace, session.project, currentWorkspace.current._id).catch(
       (error) => console.error("Could not generate code:", error),
@@ -667,7 +810,19 @@ export default function Workspace() {
       if (String(versionId ?? "") !== String(activeVersion.current?._id ?? ""))
         return;
 
-      if (String(currentWorkspace.current._id) !== String(workspaceId)) return;
+      if (String(currentWorkspace.current._id) !== String(workspaceId)) {
+        /* Except variables, which every workspace shares. */
+        if (!VARIABLE_EVENTS.has(event?.type)) return;
+
+        /* A variable still used here isn't deleted from another tab. */
+        const workspace = editor.workspaceRef.current;
+        if (
+          event.type === Blockly.Events.VAR_DELETE &&
+          workspace &&
+          Blockly.Variables.getVariableUsesById(workspace, event.varId).length
+        )
+          return;
+      }
 
       editor.applyRemoteEvent(event);
     }
@@ -790,10 +945,10 @@ export default function Workspace() {
 
   const openBuilderCopy = useCallback(
     async (copy) => {
-      await autosave.flush();
+      await flushSaves();
       window.location.href = `/@${user.username}/${copy._id}/workspace`;
     },
-    [autosave, user],
+    [flushSaves, user],
   );
 
   /* ---- Templates ------------------------------------------------------ */
@@ -826,7 +981,7 @@ export default function Workspace() {
   /** An empty workspace for a template to go in, opened. Owner only. */
   const openNewWorkspace = useCallback(
     async (name) => {
-      await autosave.flush();
+      await flushSaves();
 
       if (activeVersion.current) {
         const result = await createVersionWorkspace(
@@ -855,7 +1010,7 @@ export default function Workspace() {
         index: updated.workspaces.length - 1,
       });
     },
-    [autosave, openWorkspace, projectId, session, versions.actions],
+    [flushSaves, openWorkspace, projectId, session, versions.actions],
   );
 
   const runTemplateImport = useCallback(
