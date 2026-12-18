@@ -21,6 +21,7 @@ import ModalPreview from "../../components/workspace/ModalPreview.jsx";
 import { closeModalPreview } from "../../components/workspace/modalPreviewStore.js";
 import TemplatesModal from "../../components/workspace/TemplatesModal.jsx";
 import BuilderCopyModal from "../../components/workspace/BuilderCopyModal.jsx";
+import SaveImageModal from "../../components/workspace/SaveImageModal.jsx";
 import { createTemplateFlow } from "../../components/templates/templateDialogs.js";
 import VersionControl from "../../components/VersionControl.jsx";
 
@@ -106,6 +107,8 @@ const CONTEXT_MENU_IDS = [
   "toggleToolbox",
   "saveBlocksAsTemplate",
   "saveWorkspaceAsTemplate",
+  "saveBlocksAsImage",
+  "saveWorkspaceAsImage",
 ];
 
 function unregisterContextMenus() {
@@ -188,6 +191,8 @@ export default function Workspace() {
   const [inviteOpen, setInviteOpen] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [builderCopyOpen, setBuilderCopyOpen] = useState(false);
+  /** The blocks "Save as Image" is drawing, while its dialog is open. */
+  const [imageTarget, setImageTarget] = useState(null);
   /* What the toolbar shows. These used to be written into the DOM with
      `innerHTML` from two other files. */
   const [blockCount, setBlockCount] = useState(0);
@@ -481,6 +486,34 @@ export default function Workspace() {
           scope.workspace,
           currentWorkspace.current?.name,
         ),
+    });
+
+    /* A picture of the blocks, as PNG or SVG. */
+    Blockly.ContextMenuRegistry.registry.register({
+      id: "saveBlocksAsImage",
+      displayText: "Save as Image",
+      scopeType: Blockly.ContextMenuRegistry.ScopeType.BLOCK,
+      preconditionFn: (scope) =>
+        scope.block && !scope.block.workspace?.isFlyout ? "enabled" : "hidden",
+      callback: (scope) =>
+        setImageTarget({
+          blocks: [scope.block],
+          name: currentWorkspace.current?.name || project?.name,
+        }),
+    });
+
+    Blockly.ContextMenuRegistry.registry.register({
+      id: "saveWorkspaceAsImage",
+      displayText: "Save Workspace as Image",
+      scopeType: Blockly.ContextMenuRegistry.ScopeType.WORKSPACE,
+      preconditionFn: (scope) =>
+        scope.workspace?.getTopBlocks(false).length ? "enabled" : "disabled",
+      callback: (scope) =>
+        setImageTarget({
+          blocks: scope.workspace.getTopBlocks(true),
+          name: currentWorkspace.current?.name || project?.name,
+          whole: true,
+        }),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.project]);
@@ -1192,6 +1225,11 @@ export default function Workspace() {
         getSource={builderCopySource}
         onOpenCopy={openBuilderCopy}
         onClose={() => setBuilderCopyOpen(false)}
+      />
+
+      <SaveImageModal
+        target={imageTarget}
+        onClose={() => setImageTarget(null)}
       />
 
       <VersionControl

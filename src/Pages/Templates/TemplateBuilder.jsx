@@ -77,6 +77,8 @@ const PROJECT_ONLY_MENU_IDS = [
   "toggleToolbox",
   "saveBlocksAsTemplate",
   "saveWorkspaceAsTemplate",
+  "saveBlocksAsImage",
+  "saveWorkspaceAsImage",
 ];
 
 function toast(title, modalColors, icon = "success") {
