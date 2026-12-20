@@ -60,6 +60,17 @@ function homeOf(type) {
   return null;
 }
 
+/** A block's home, else the event a block pre-filled in one of its inputs needs. */
+function homeWithin(json, nested = false) {
+  const own = homeOf(json.type);
+  if (own && (!nested || own.hat)) return own;
+  for (const input of Object.values(json.inputs ?? {})) {
+    const home = input.block && homeWithin(input.block, true);
+    if (home) return home;
+  }
+  return null;
+}
+
 function statementInput(block) {
   return block.inputList.find((input) => input.type === Blockly.inputs.inputTypes.STATEMENT)?.name;
 }
@@ -72,7 +83,7 @@ function placed(child, ws, depth = 0) {
   block.dispose();
   if (isHat) return child;
   const statement = isValue ? { type: "variables_set", fields: { VAR: { id: "v1" } }, inputs: { VALUE: { block: child } } } : child;
-  const home = depth < 3 ? homeOf(child.type) : null;
+  const home = depth < 3 ? (depth ? homeOf(child.type) : homeWithin(child)) : null;
   if (home && Blockly.Blocks[home.type]) {
     const owner = ws.newBlock(home.type);
     const name = statementInput(owner);

@@ -1,4 +1,4 @@
-import { block, label, shadow } from "../helpers.js";
+import { block, interactionServer, label, shadow } from "../helpers.js";
 
 /** Everything about a guild: channels, roles, invites, members, webhooks, emojis, stickers. */
 export default {
@@ -17,27 +17,28 @@ export default {
         block("server_getall"),
         block("server_guild"),
         label("Information about a server ↓"),
-        block("server_name"),
-        block("server_membercount"),
-        block("server_id"),
-        block("server_banner"),
-        block("server_icon"),
-        block("server_ownerid"),
-        block("server_dsc"),
-        block("server_afkchannel"),
-        block("server_creationdate"),
-        block("server_vanityurl"),
-        block("server_systemchannel"),
-        block("server_ruleschannel"),
-        block("server_verified"),
-        block("boost_count"),
-        block("boost_level"),
-        block("boost_progressBar"),
+        block("server_name", { inputs: interactionServer() }),
+        block("server_membercount", { inputs: interactionServer() }),
+        block("server_id", { inputs: interactionServer() }),
+        block("server_banner", { inputs: interactionServer() }),
+        block("server_icon", { inputs: interactionServer() }),
+        block("server_ownerid", { inputs: interactionServer() }),
+        block("server_dsc", { inputs: interactionServer() }),
+        block("server_afkchannel", { inputs: interactionServer() }),
+        block("server_creationdate", { inputs: interactionServer() }),
+        block("server_vanityurl", { inputs: interactionServer() }),
+        block("server_systemchannel", { inputs: interactionServer() }),
+        block("server_ruleschannel", { inputs: interactionServer() }),
+        block("server_verified", { inputs: interactionServer() }),
+        block("boost_count", { inputs: interactionServer() }),
+        block("boost_level", { inputs: interactionServer() }),
+        block("boost_progressBar", { inputs: interactionServer() }),
         label("Actions on a server ↓"),
-        block("server_disableinvites"),
-        block("server_leave"),
+        block("server_disableinvites", { inputs: interactionServer() }),
+        block("server_leave", { inputs: interactionServer() }),
         block("boost_setProgressBar", {
           inputs: {
+            ...interactionServer(),
             enabled: {
               shadow: shadow("logic_boolean")
             }
@@ -53,17 +54,19 @@ export default {
         label("Get a channel ↓"),
         block("channel_getone", {
           inputs: {
+            ...interactionServer(),
             value: {
               shadow: shadow("text")
             }
           }
         }),
         label("Get all channels ↓"),
-        block("channel_foreach"),
+        block("channel_foreach", { inputs: interactionServer() }),
         block("channel_channel"),
         label("Create a channel ↓"),
         block("channel_create", {
           inputs: {
+            ...interactionServer("guild"),
             name: {
               shadow: shadow("text")
             }
@@ -248,23 +251,25 @@ export default {
         label("Get a role ↓"),
         block("roles_getone", {
           inputs: {
+            ...interactionServer(),
             value: {
               shadow: shadow("text")
             }
           }
         }),
         label("Loop through each role in a server ↓"),
-        block("roles_foreach"),
+        block("roles_foreach", { inputs: interactionServer() }),
         block("roles_foreach_role"),
 
         label("Loop through each member who has a certain role ↓"),
         block("roles_foreachMember"),
         block("roles_currentLoopMember"),
         label("Get the highest role in a server ↓"),
-        block("roles_highest"),
+        block("roles_highest", { inputs: interactionServer() }),
         label("Create a role in a server ↓"),
         block("roles_create", {
           inputs: {
+            ...interactionServer(),
             name: {
               shadow: shadow("text")
             },
@@ -352,6 +357,7 @@ export default {
         label("Get a member or user ↓"),
         block("member_getone", {
           inputs: {
+            ...interactionServer(),
             value: {
               shadow: shadow("text")
             }
@@ -365,7 +371,7 @@ export default {
           }
         }),
         label("Do something for every member in a server ↓"),
-        block("member_foreach"),
+        block("member_foreach", { inputs: interactionServer() }),
         block("member_member"),
         label("Information about members/users ↓"),
         block("member_status"),
@@ -402,7 +408,7 @@ export default {
         block("member_getServer"),
         label("Actions on users/members ↓"),
         block("member_ban"),
-        block("member_unban"),
+        block("member_unban", { inputs: interactionServer() }),
         block("member_timeout", {
           inputs: {
             seconds: {
@@ -500,13 +506,14 @@ export default {
         label("Get an emoji ↓"),
         block("emoji_getemojiwith", {
           inputs: {
+            ...interactionServer(),
             equal: {
               shadow: shadow("text")
             }
           }
         }),
         label("Get all emojis ↓"),
-        block("emoji_getallinserver"),
+        block("emoji_getallinserver", { inputs: interactionServer() }),
         block("emoji_getallinserver_value"),
         label("Information about an emoji ↓"),
         block("emoji_getname"),
@@ -519,6 +526,7 @@ export default {
         label("Emoji actions ↓"),
         block("emoji_create", {
           inputs: {
+            ...interactionServer(),
             name: {
               shadow: shadow("text")
             },
@@ -545,13 +553,14 @@ export default {
         label("Get a sticker ↓"),
         block("sticker_getwith", {
           inputs: {
+            ...interactionServer(),
             equal: {
               shadow: shadow("text")
             }
           }
         }),
         label("Get all stickers ↓"),
-        block("sticker_getallinserver"),
+        block("sticker_getallinserver", { inputs: interactionServer() }),
         block("sticker_getallinserver_value"),
         label("Information about a sticker ↓"),
         block("sticker_getname"),
@@ -562,6 +571,7 @@ export default {
         label("Sticker actions ↓"),
         block("sticker_create", {
           inputs: {
+            ...interactionServer(),
             name: {
               shadow: shadow("text")
             },
