@@ -160,7 +160,11 @@ async function resolveExport({
      unsaved blocks — those come from Blockly, not from here. Another
      version is read from the API anyway, so it costs nothing there. */
   const latest = editingThis
-    ? await refreshProjectWorkspaces(project, projectId)
+    ? await refreshProjectWorkspaces(
+        project,
+        projectId,
+        activeVersion?._id ?? null,
+      )
     : project;
 
   if (editingThis && scope === "project") {

@@ -1,6 +1,7 @@
 import axios from "axios";
 
 import { apiUrl } from "../config/config";
+import { getVersion, recallActiveVersion } from "../api/versions.js";
 
 /**
  * Some API responses only contain part of the project. The autosave
@@ -48,14 +49,27 @@ export function mergeProjectUpdate(project, update, saved = {}) {
  * the bot token from collaborators. Falls back to the project we already have
  * if the request fails.
  */
-export async function refreshProjectWorkspaces(project, projectId) {
+export async function refreshProjectWorkspaces(
+  project,
+  projectId,
+  versionId = recallActiveVersion(projectId),
+) {
   try {
-    const { data: latest } = await axios.get(
-      apiUrl + `/projects/${projectId}`,
-      {
-        headers: { Authorization: localStorage.getItem("disfuse-token") },
-      },
-    );
+    /* On a Version Control project the workspaces live in its versions,
+       and the project's own `workspaces` is only the copy from before
+       the first version. Reading that dropped every workspace made
+       since, so the version being edited is read instead. */
+    const version = versionId
+      ? await getVersion(projectId, versionId).catch(() => null)
+      : null;
+
+    const latest = Array.isArray(version?.workspaces)
+      ? version
+      : (
+          await axios.get(apiUrl + `/projects/${projectId}`, {
+            headers: { Authorization: localStorage.getItem("disfuse-token") },
+          })
+        ).data;
 
     if (!Array.isArray(latest?.workspaces)) return project;
 

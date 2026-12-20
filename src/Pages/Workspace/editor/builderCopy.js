@@ -38,7 +38,7 @@ async function latestWorkspaces({ project, activeVersion, workspace, currentWork
 
   try {
     if (activeVersion) list = (await getVersion(project._id, activeVersion._id))?.workspaces ?? list;
-    else list = (await refreshProjectWorkspaces(project, project._id)).workspaces ?? list;
+    else list = (await refreshProjectWorkspaces(project, project._id, null)).workspaces ?? list;
   } catch (error) {
     /* What the page already has is the next best thing. */
     console.error("Couldn't refresh the workspaces before copying:", error);

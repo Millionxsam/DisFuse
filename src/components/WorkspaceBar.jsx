@@ -768,7 +768,11 @@ export default function WorkspaceBar({
        with. Everything except the workspace that's open is refetched so a
        download really holds the latest blocks of every workspace. */
     const latestProject = editingChosen
-      ? await refreshProjectWorkspaces(project, project._id)
+      ? await refreshProjectWorkspaces(
+          project,
+          project._id,
+          activeVersion?._id ?? null,
+        )
       : project;
 
     const workspaces = await workspacesForChoice(project._id, choice, {
