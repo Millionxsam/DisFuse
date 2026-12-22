@@ -27,7 +27,6 @@ import { DOCS } from "../../../config/docs.js";
 import {
   PACK_TYPES,
   countOfferedPackItems,
-  countPackItems,
   packType,
 } from "../../../builder/model/packs.js";
 import BuilderPackContents from "./BuilderPackContents.jsx";
@@ -140,9 +139,9 @@ export default function BlockPackPage() {
   const latest = pack.versions?.[pack.versions.length - 1];
   /* Archived blocks are still published so projects using them work,
      but the pack no longer offers them. */
-  const visibleBlocks = (latest?.blocks || []).filter(
-    (block) => !block.archived,
-  );
+  const activeBlocks = (version) =>
+    (version?.blocks || []).filter((block) => !block.archived);
+  const visibleBlocks = activeBlocks(latest);
   const itemCount =
     type === "builder" ? countOfferedPackItems(latest?.items) : visibleBlocks.length;
   const itemWord = (n) =>
@@ -255,7 +254,7 @@ export default function BlockPackPage() {
           <div className="versionList">
             {pack.versions?.length ? (
               [...pack.versions].reverse().map((version, index) => {
-                const count = countPackItems(version.items);
+                const count = countOfferedPackItems(version.items);
                 return (
                   <div key={index} className="versionItem">
                     <div>
@@ -318,7 +317,7 @@ export default function BlockPackPage() {
                         dateStyle: "long",
                       })}
                     </p>
-                    - <p>{version.blocks?.length || 0} blocks</p>
+                    - <p>{activeBlocks(version).length} blocks</p>
                   </div>
                   <div>{version.changelog}</div>
                 </div>
