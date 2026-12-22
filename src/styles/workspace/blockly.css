@@ -25,3 +25,83 @@
 .blocklyDropDownContent {
   max-height: 350px !important;
 }
+
+/* Variable search: the toolbox's Variables category and the dropdown
+   of a variable field (Pages/Workspace/editor/variableSearch.js). */
+.dfVariableSearchRow {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  font-family: inherit;
+}
+
+.dfVariableSearchInput,
+.dfVariableSearchSort {
+  height: 28px;
+  box-sizing: border-box;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.15);
+  color: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.dfVariableSearchInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+.dfVariableSearchInput::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.dfVariableSearchInput:focus,
+.dfVariableSearchSort:focus {
+  border-color: var(--main-color, #014f98);
+}
+
+.dfVariableSearchSort {
+  width: 76px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+
+.dfVariableSearchSort option {
+  color: #000;
+}
+
+/* The search box stays put and the menu scrolls under it. */
+.blocklyDropDownContent:has(> .dfVariableDropdownSearch) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.blocklyDropDownContent:has(> .dfVariableDropdownSearch) > .blocklyMenu {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dfVariableDropdownSearch {
+  flex: none;
+  padding: 6px 6px 2px;
+}
+
+.dfVariableDropdownSearch .dfVariableSearchInput {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.15);
+  border-color: currentColor;
+}
+
+.dfVariableDropdownEmpty {
+  padding: 8px 4px 6px;
+  font-size: 13px;
+  opacity: 0.8;
+}

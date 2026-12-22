@@ -85,3 +85,12 @@ export function section(title, blocks) {
 export function textInput(name, text = "") {
   return { [name]: { shadow: shadow("String", { fields: { TEXT: text } }) } };
 }
+
+/**
+ * A server input pre-filled with "server of the interaction" — the
+ * server almost everyone picks. A real block, not a shadow, so it can
+ * be dragged out or swapped for another server.
+ */
+export function interactionServer(name = "server") {
+  return { [name]: { block: block("misc_int_server") } };
+}

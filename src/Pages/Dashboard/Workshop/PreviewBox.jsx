@@ -193,11 +193,20 @@ export default function PreviewBox({ blocks = [], pack = {} }) {
   useEffect(() => {
     if (!previewWorkspace) return;
 
-    registerDraftBlocks(stableBlocks);
+    /* Archived blocks are published so projects using them keep
+       working, but the author has taken them out of the pack, so the
+       preview treats them as deleted: out of the toolbox and off the
+       canvas. */
+    const offered = stableBlocks.filter((block) => !block.archived);
+
+    registerDraftBlocks(offered);
     const usable = buildableBlocks(
-      stableBlocks.filter((block) => ownedTypes.has(block.name)),
+      offered.filter((block) => ownedTypes.has(block.name)),
     );
 
+    /* An open flyout would keep showing the blocks it had before the
+       update, removed and archived ones included. */
+    previewWorkspace.getToolbox()?.clearSelection();
     previewWorkspace.updateToolbox(
       getToolbox([draftPack(pack, usable)], undefined, { blockBuddy: false }),
     );
