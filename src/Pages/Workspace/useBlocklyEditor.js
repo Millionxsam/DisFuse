@@ -11,6 +11,7 @@ import { applyOptionalStyles, buildBlocklyOptions } from "./editor/blocklyOption
 import { isSavableEvent } from "./useAutosave.js";
 import { loadWorkspaceState } from "../../functions/workspaceState.js";
 import enablePasteAtCursor from "./editor/pasteAtCursor.js";
+import enableVariableSearch from "./editor/variableSearch.js";
 
 /* =====================================================================
    The Blockly workspace itself
@@ -112,6 +113,7 @@ export default function useBlocklyEditor({
       shortcut: true
     });
     const disablePasteAtCursor = enablePasteAtCursor(workspace);
+    enableVariableSearch(workspace);
 
     backpackRef.current = backpack;
 
