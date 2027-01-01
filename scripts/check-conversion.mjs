@@ -336,6 +336,37 @@ function scenarios() {
       expect(name, result.report.packBlocks === 4, `expected 4 pack blocks left out, got ${result.report.packBlocks}`);
     }
   }
+
+  /* Variables that only exist inside their loop or function. */
+  {
+    const name = "locals";
+    const local = { type: "local_get", fields: { name: "item" } };
+    const log = (block) => ({ type: "javascript_consolelog", inputs: { log: { block } } });
+    const def = {
+      type: "procedures_defnoreturn",
+      fields: { NAME: "greet" },
+      extraState: { params: [{ name: "item" }], local: true },
+      inputs: { STACK: { block: chain([{ type: "local_set", fields: { name: "item" }, inputs: { value: { block: text("x") } } }, log(local)]) } },
+    };
+    const loop = {
+      type: "controls_forEach",
+      fields: { VAR: "item" },
+      extraState: { local: true },
+      inputs: {
+        LIST: { block: { type: "lists_create_with", extraState: { itemCount: 0 } } },
+        DO: { block: chain([log(local), { type: "procedures_callnoreturn", extraState: { name: "greet", params: ["item"] }, inputs: { ARG0: { block: local } } }]) },
+      },
+    };
+    const result = convertAndCheck(name, [ws("main", [def, { type: "msg_received", inputs: { event: { block: loop } } }], [{ id: "var_item", name: "item" }])]);
+    if (result) {
+      const each = result.builder.events[0]?.actions?.[0];
+      const [read, param, change, inside] = each?.branches?.DO ?? [];
+      const own = (ref) => ref?.kind === "branch" && ref.action === each.id && ref.key === "item";
+      const variable = result.builder.variables.find((v) => v.name === "greet item");
+      expect(name, own(read?.inputs?.log?.ref) && own(param?.inputs?.VALUE?.ref), "the loop's local should be the loop's own item");
+      expect(name, variable && [param, change].every((step) => step?.inputs?.VAR?.ref?.id === variable.id) && inside?.inputs?.log?.ref?.id === variable.id, "the function's input should have a variable of its own");
+    }
+  }
 }
 
 /* ---------------------------------------------------------------------

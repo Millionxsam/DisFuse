@@ -73,11 +73,33 @@ function messageValue(code, fallbackCode) {
    Loops: the block editor's loop variable becomes the loop's own value
    --------------------------------------------------------------------- */
 
+/** Matches the "local" blocks using a loop's variable or a function's input. */
+function localMatch(name, ref) {
+  return (read) =>
+    (read.type === "local_get" || read.type === "local_set") &&
+    String(fieldValue(read, "name")).toLowerCase() === String(name).toLowerCase()
+      ? ref
+      : null;
+}
+
+function boundRef(block, scope) {
+  for (let i = scope.bindings.length - 1; i >= 0; i--) {
+    const ref = scope.bindings[i].match?.(block);
+    if (ref) return ref;
+  }
+  return null;
+}
+
 function loopBranch(providedKey) {
   return (block, scope, conv, action) => {
     const loopDef = def(conv, action.type);
     const branchDef = loopDef.branches.find((b) => b.key === "DO");
     const inner = conv.branchScope(scope, loopDef, action, branchDef);
+    const provided = { kind: "branch", action: action.id, branch: "DO", key: providedKey };
+    if (extraState(block).local) {
+      inner.bindings = [...inner.bindings, { match: localMatch(fieldValue(block, "VAR"), provided) }];
+      return conv.convertStack(statementStack(block, "DO"), inner);
+    }
     const loopVariable = conv.variableNameOf(fieldValue(block, "VAR"));
     if (loopVariable)
       inner.bindings = [
@@ -85,7 +107,7 @@ function loopBranch(providedKey) {
         {
           match: (read) =>
             read.type === "variables_get" && conv.variableNameOf(fieldValue(read, "VAR"))?.toLowerCase() === loopVariable.toLowerCase()
-              ? { kind: "branch", action: action.id, branch: "DO", key: providedKey }
+              ? provided
               : null,
         },
       ];
@@ -139,6 +161,25 @@ function procedure(conv, block) {
   return { name, definition: conv.procedures.get(name) };
 }
 
+/**
+ * The variable a function's input becomes. A local input gets one named
+ * after the function too, so it can't change another variable.
+ */
+function parameterVariable(definition, name) {
+  return extraState(definition).local ? `${fieldValue(definition, "NAME")} ${name}` : name;
+}
+
+/** The scope of a function's blocks: local inputs are read from their variables. */
+function procedureScope(conv, definition, name, scope) {
+  const inner = { ...scope, procedures: [...scope.procedures, name] };
+  if (!extraState(definition).local) return inner;
+  const bindings = (extraState(definition).params ?? []).flatMap((param) => {
+    const variable = conv.variable(parameterVariable(definition, param.name));
+    return variable ? [{ match: localMatch(param.name, { kind: "variable", id: variable.id }) }] : [];
+  });
+  return { ...inner, bindings: [...scope.bindings, ...bindings] };
+}
+
 /** Steps that give each parameter the value it was called with. */
 function parameterSteps(conv, definition, call, scope) {
   const steps = [];
@@ -147,7 +188,7 @@ function parameterSteps(conv, definition, call, scope) {
   params.forEach((param, i) => {
     const name = typeof param === "string" ? param : param?.name;
     if (!name) return;
-    const variable = conv.variable(name);
+    const variable = conv.variable(parameterVariable(definition, name));
     if (!variable) return;
     const step = conv.newAction(setDef);
     step.inputs.VAR = { ref: { kind: "variable", id: variable.id } };
@@ -169,7 +210,7 @@ function inlineProcedure(call, scope, conv) {
     return [];
   }
   conv.note("The builder has no functions, so each function's blocks were copied to every place it was called.");
-  const inner = { ...scope, procedures: [...scope.procedures, name] };
+  const inner = procedureScope(conv, definition, name, scope);
   return [...parameterSteps(conv, definition, call, scope), ...conv.convertStack(statementStack(definition, "STACK"), inner)];
 }
 
@@ -496,12 +537,9 @@ export const VALUE_RULES = {
   },
 
   variables_get(block, scope, conv) {
-    for (let i = scope.bindings.length - 1; i >= 0; i--) {
-      const ref = scope.bindings[i].match?.(block);
-      if (ref) return ref;
-    }
-    return conv.variableRef(fieldValue(block, "VAR"));
+    return boundRef(block, scope) ?? conv.variableRef(fieldValue(block, "VAR"));
   },
+  local_get: boundRef,
 
   procedures_callreturn(block, scope, conv) {
     const { name, definition } = procedure(conv, block);
@@ -510,7 +548,7 @@ export const VALUE_RULES = {
       return null;
     }
     conv.note("The builder has no functions, so each function's blocks were copied to every place it was called.");
-    const inner = { ...scope, procedures: [...scope.procedures, name] };
+    const inner = procedureScope(conv, definition, name, scope);
     scope.hoist.push(...parameterSteps(conv, definition, block, scope));
     scope.hoist.push(...conv.convertStack(statementStack(definition, "STACK"), inner));
     const result = inputBlock(definition, "RETURN");
@@ -586,6 +624,20 @@ export const STATEMENT_RULES = {
     }
     const id = String(fieldValue(block, "FLOW")) === "CONTINUE" ? "loop_skip" : "loop_stop";
     return [conv.newAction(def(conv, id))];
+  },
+
+  local_set(block, scope, conv) {
+    const ref = boundRef(block, scope);
+    if (ref?.kind !== "variable") {
+      if (ref) conv.note("The builder can't change a loop's own value, so a \"set local\" block was left out.");
+      return [];
+    }
+    const setDef = def(conv, "variable_set");
+    const step = conv.newAction(setDef);
+    step.inputs.VAR = { ref };
+    const value = conv.valueInput(inputDefOf(setDef, "VALUE"), inputBlock(block, "value"), scope);
+    if (value) step.inputs.VALUE = value;
+    return [step];
   },
 
   procedures_callnoreturn: inlineProcedure,

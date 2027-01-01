@@ -6,6 +6,7 @@ import { ZoomToFitControl } from "@blockly/zoom-to-fit";
 import { CrossTabCopyPaste } from "@blockly/plugin-cross-tab-copy-paste";
 
 import addTooltips from "../../blocks/lib/addTooltips";
+import enableLocalVariables from "../../blocks/localVariables.js";
 import { executeRestrictions } from "../../blocks/lib/restrictions";
 import { applyOptionalStyles, buildBlocklyOptions } from "./editor/blocklyOptions.js";
 import { isSavableEvent } from "./useAutosave.js";
@@ -114,6 +115,7 @@ export default function useBlocklyEditor({
     });
     const disablePasteAtCursor = enablePasteAtCursor(workspace);
     enableVariableSearch(workspace);
+    enableLocalVariables(workspace);
 
     backpackRef.current = backpack;
 

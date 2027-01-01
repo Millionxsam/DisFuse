@@ -10,6 +10,7 @@
    ===================================================================== */
 
 import { ANY, group, input } from "../define.js";
+import { localCodeName, localOwner, localsAt } from "../../blocks/lib/localNames.js";
 
 const { action, value, block } = group({ colour: "#BA59CE" });
 
@@ -734,6 +735,35 @@ const values = [
 
 const components = [];
 
+/* ---- Local variables ------------------------------------------------ */
+
+const LOCAL_DROPDOWN = {
+  part: "field",
+  field: (Blockly) => Blockly.fieldRegistry.fromJson({ type: "field_local_dropdown" }),
+};
+
+const LOCAL_RESTRICTION = {
+  type: "custom",
+  check: (block) => Boolean(localOwner(block)),
+  message: "This local variable can only be used inside the loop or function it belongs to",
+};
+
+/** A new block uses the closest local variable of where it's put. */
+const PICK_LOCAL = (Blockly) => ({
+  onchange(event) {
+    if (event.type !== Blockly.Events.BLOCK_MOVE || !event.recordUndo) return;
+    if (this.isInFlyout || this.getFieldValue("name") || this.workspace.isDragging?.()) return;
+
+    const closest = localsAt(this)[0];
+    if (!closest) return;
+
+    const group = Blockly.Events.getGroup();
+    Blockly.Events.setGroup(event.group);
+    this.setFieldValue(closest.name, "name");
+    Blockly.Events.setGroup(group);
+  },
+});
+
 const blocks = [
   block({
     type: "object_merge",
@@ -758,6 +788,38 @@ const blocks = [
 
       return [`Object.assign({}, ${object1}, ${object2})`, Order.NONE];
     },
+  }),
+  /* The variables of a loop or function (see blocks/lib/localNames.js). */
+  block({
+    type: "local_get",
+    text: "local {name}",
+    parts: { name: LOCAL_DROPDOWN },
+    colour: null,
+    style: "variable_blocks",
+    output: null,
+    tooltip: "The value of a variable that only exists inside its loop or function.",
+    restrictions: [LOCAL_RESTRICTION],
+    mixin: PICK_LOCAL,
+    code: ({ block, generator, Order }) =>
+      localOwner(block)
+        ? [localCodeName(generator, block.getFieldValue("name")), Order.ATOMIC]
+        : ["undefined", Order.ATOMIC],
+  }),
+  block({
+    type: "local_set",
+    text: "set local {name} to {value}",
+    parts: { name: LOCAL_DROPDOWN, value: { part: "value", check: null } },
+    colour: null,
+    style: "variable_blocks",
+    previous: "default",
+    next: "default",
+    tooltip: "Changes a variable that only exists inside its loop or function.",
+    restrictions: [LOCAL_RESTRICTION],
+    mixin: PICK_LOCAL,
+    code: (ctx) =>
+      localOwner(ctx.block)
+        ? `${localCodeName(ctx.generator, ctx.field("name"))} = ${ctx.code("value") || "null"};\n`
+        : "",
   }),
 ];
 

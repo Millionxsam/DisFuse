@@ -48,6 +48,8 @@ Object.assign(Blockly.Msg, {
 /* The "asynchronous" option on Blockly's own function blocks. It wraps
    their definitions, so it runs after they exist. */
 import "./functions.js";
+/* Loops and functions with variables of their own. */
+import "./localVariables.js";
 
 /* Every block now registered gets a Help item pointing at its page on
    the docs site. It runs here, after the glob, because it walks the

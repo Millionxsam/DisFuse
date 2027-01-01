@@ -115,6 +115,9 @@ function readValue(target, depth) {
     case "variables_get":
       return dynamic(target.getField("VAR")?.getText() || "variable");
 
+    case "local_get":
+      return dynamic(target.getFieldValue("name") || "variable");
+
     default:
       return dynamic(describe(target));
   }

@@ -17,6 +17,8 @@ export default {
     }),
     block("controls_whileUntil"),
     block("controls_for", {
+      extraState: { local: true },
+      fields: { VAR: "i" },
       inputs: {
         FROM: {
           shadow: shadow("math_number", {
@@ -41,7 +43,12 @@ export default {
         }
       }
     }),
-    block("controls_forEach"),
-    block("controls_flow_statements")
+    block("controls_forEach", {
+      extraState: { local: true },
+      fields: { VAR: "item" }
+    }),
+    block("controls_flow_statements"),
+    block("local_get"),
+    block("local_set")
   ]
 };

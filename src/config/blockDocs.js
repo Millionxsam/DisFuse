@@ -926,6 +926,10 @@ const PAGE_BLOCKS = {
     ["logic_switch", "switch-statements"],
     ["logic_ternary", "ternary"],
   ],
+  "Blocks/variables": [
+    ["local_get", "local-variables"],
+    ["local_set", "local-variables"],
+  ],
   "Blocks/loops": [
     ["controls_flow_statements", "break-out-of-loop"],
     ["controls_for", "count-with"],
